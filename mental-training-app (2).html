@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIND FIELD - メンタルトレーニング</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d0818;--surface:#130f24;--surface2:#1c1535;--accent:#00d4aa;--accent2:#ff6b35;--text:#f0f4ff;--text-dim:#d0d8f0;--border:rgba(255,255,255,0.15);--glow:0 0 30px rgba(0,212,170,0.3);}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background:
+    radial-gradient(ellipse at 20% 20%, rgba(80,40,160,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(50,20,120,0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(20,10,60,0.6) 0%, transparent 80%),
+    linear-gradient(135deg, #0d0818 0%, #110d2a 50%, #0a0618 100%);
+  pointer-events:none;z-index:0;}
+  body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(140,80,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(140,80,255,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+  .header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,8,24,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(140,80,255,0.2);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:3px;color:var(--accent);text-shadow:var(--glow);}
+  .logo span{color:var(--text-dim);font-size:0.75rem;display:block;letter-spacing:2px;font-family:'Noto Sans JP';font-weight:300;line-height:1;}
+  .nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(13,8,24,0.96);backdrop-filter:blur(16px);border-top:1px solid rgba(140,80,255,0.2);display:flex;}
+  .nav-btn{flex:1;padding:10px 4px;background:none;border:none;color:var(--text-dim);cursor:pointer;transition:all 0.2s;font-family:'Noto Sans JP';font-size:0.6rem;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .nav-btn .icon{font-size:1.2rem;}
+  .nav-btn.active{color:var(--accent);}
+  .nav-btn.active .icon{filter:drop-shadow(0 0 6px var(--accent));}
+  .page{display:none;padding:80px 0 80px;min-height:100vh;position:relative;z-index:1;}
+  .page.active{display:block;}
+  .container{max-width:480px;margin:0 auto;padding:0 16px;}
+  .section-title{font-family:'Oswald',sans-serif;font-size:1.8rem;letter-spacing:2px;margin-bottom:6px;color:var(--accent);}
+  .section-sub{color:var(--text-dim);font-size:0.8rem;margin-bottom:24px;}
+  .card{background:rgba(19,15,36,0.9);border:1px solid rgba(140,80,255,0.18);border-radius:12px;padding:20px;margin-bottom:16px;transition:border-color 0.2s;}
+  .card:hover{border-color:rgba(140,80,255,0.45);}
+  .card-title{font-size:0.75rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:12px;}
+  .btn{background:var(--accent);color:#0a0f1e;border:none;border-radius:8px;padding:12px 24px;font-family:'Noto Sans JP';font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.2s;width:100%;}
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--glow);}
+  .btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+  .btn-outline:hover{background:rgba(0,212,170,0.1);}
+  .btn-sm{padding:7px 14px;font-size:0.78rem;width:auto;}
+  .input{width:100%;background:rgba(28,21,53,0.9);border:1px solid rgba(140,80,255,0.2);border-radius:8px;padding:12px 14px;color:var(--text);font-family:'Noto Sans JP';font-size:0.9rem;outline:none;transition:border-color 0.2s;margin-bottom:12px;}
+  .input:focus{border-color:rgba(140,80,255,0.6);}
+  .label{font-size:0.8rem;color:var(--text-dim);margin-bottom:6px;display:block;}
+  .tabs{display:flex;gap:8px;margin-bottom:20px;}
+  .tab{flex:1;padding:9px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text-dim);cursor:pointer;font-size:0.75rem;text-align:center;transition:all 0.2s;font-family:'Noto Sans JP';}
+  .tab.active{background:rgba(0,212,170,0.15);border-color:var(--accent);color:var(--accent);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+  /* ROUTINE */
+  .routine-list{list-style:none;}
+  .routine-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+  .routine-check{width:24px;height:24px;border:2px solid var(--text-dim);border-radius:50%;cursor:pointer;flex-shrink:0;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+  .routine-check.done{background:var(--accent);border-color:var(--accent);color:#0a0f1e;}
+  .routine-text{flex:1;font-size:0.87rem;line-height:1.4;}
+  .routine-text.done{text-decoration:line-through;color:var(--text-dim);}
+  .routine-del{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:1rem;padding:4px;}
+  .cand-section{margin-bottom:22px;}
+  .cand-section-title{font-size:0.72rem;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+  .cand-grid{display:flex;flex-wrap:wrap;gap:8px;}
+  .cand-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:0.82rem;font-family:'Noto Sans JP';transition:all 0.2s;text-align:left;line-height:1.4;}
+  .cand-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .cand-btn.added{border-color:rgba(0,212,170,0.3);color:var(--text-dim);background:rgba(0,212,170,0.05);cursor:default;}
+  .goal-item{padding:14px;background:var(--surface2);border-radius:8px;margin-bottom:8px;border-left:3px solid var(--accent);}
+  .goal-title{font-weight:700;margin-bottom:4px;}
+  .goal-date{font-size:0.75rem;color:var(--text-dim);}
+  .goal-type{font-size:0.7rem;padding:2px 8px;border-radius:20px;background:rgba(0,212,170,0.15);color:var(--accent);display:inline-block;margin-bottom:6px;}
+  .progress-bar{background:rgba(255,255,255,0.1);border-radius:4px;height:6px;margin-top:8px;}
+  .progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),#00f5c3);transition:width 0.5s;}
+  /* BREATHING */
+  .breath-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .method-card{padding:14px;background:var(--surface2);border-radius:10px;border:2px solid var(--border);cursor:pointer;transition:all 0.2s;text-align:center;}
+  .method-card.active{border-color:var(--accent);background:rgba(0,212,170,0.1);}
+  .method-name{font-weight:700;font-size:0.9rem;margin-bottom:4px;}
+  .method-desc{font-size:0.7rem;color:var(--text-dim);}
+  .breath-circle-wrap{display:flex;flex-direction:column;align-items:center;padding:30px 0;}
+  .breath-circle{width:180px;height:180px;border-radius:50%;border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;transition:transform 0.1s,box-shadow 0.1s;}
+  .breath-circle::before{content:'';position:absolute;inset:-15px;border-radius:50%;border:1px solid rgba(0,212,170,0.2);animation:pulse-ring 3s ease-out infinite;}
+  @keyframes pulse-ring{0%{transform:scale(1);opacity:0.5}100%{transform:scale(1.3);opacity:0}}
+  .breath-label{font-size:1.3rem;font-weight:700;}
+  .breath-count{font-size:2.5rem;font-family:'Oswald';color:var(--accent);}
+  /* MENTAL BASICS */
+  .basics-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;}
+  .basics-nav-btn{white-space:nowrap;padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);cursor:pointer;font-size:0.78rem;font-family:'Noto Sans JP';transition:all 0.2s;flex-shrink:0;}
+  .basics-nav-btn:hover,.basics-nav-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,212,170,0.1);}
+  .basics-section{display:none;}
+  .basics-section.active{display:block;}
+  .basics-hero{background:linear-gradient(135deg,rgba(0,212,170,0.15),rgba(0,212,170,0.05));border:1px solid rgba(0,212,170,0.3);border-radius:14px;padding:20px;margin-bottom:16px;}
+  .basics-hero-title{font-family:'Oswald',sans-serif;font-size:1.3rem;letter-spacing:1px;color:var(--accent);margin-bottom:8px;}
+  .basics-hero-text{font-size:0.87rem;line-height:1.9;color:var(--text);}
+  .basics-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;}
+  .basics-block-title{font-size:0.8rem;font-weight:700;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .basics-block-text{font-size:0.84rem;line-height:1.85;color:var(--text-dim);}
+  .basics-block-text b{color:var(--text);}
+  .basics-list{list-style:none;margin-top:10px;}
+  .basics-list li{font-size:0.84rem;color:var(--text-dim);line-height:1.7;padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;}
+  .basics-list li:last-child{border-bottom:none;}
+  .basics-list li::before{content:'▸';color:var(--accent);flex-shrink:0;}
+  .basics-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+  .basics-compare-col{background:var(--surface2);border-radius:8px;padding:12px;}
+  .basics-compare-col h4{font-size:0.75rem;margin-bottom:8px;text-align:center;}
+  .basics-compare-col.weak h4{color:#ff6b6b;}
+  .basics-compare-col.strong h4{color:var(--accent);}
+  .basics-compare-col p{font-size:0.78rem;color:var(--text-dim);line-height:1.7;}
+  .basics-step{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start;}
+  .basics-step-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#0a0f1e;font-weight:700;font-size:0.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+  .basics-step-body{flex:1;}
+  .basics-step-title{font-size:0.87rem;font-weight:700;margin-bottom:4px;}
+  .basics-step-text{font-size:0.82rem;color:var(--text-dim);line-height:1.7;}
+  .basics-tag{display:inline-block;font-size:0.65rem;padding:3px 10px;border-radius:20px;background:rgba(0,212,170,0.15);color:var(--accent);margin-right:6px;margin-bottom:6px;}
+  .basics-quote{border-left:3px solid var(--accent);padding:10px 14px;margin:12px 0;background:rgba(0,212,170,0.05);border-radius:0 8px 8px 0;font-size:0.84rem;color:var(--text);line-height:1.7;font-style:italic;}
+  /* Q&A */
+  .filter-wrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;}
+  .filter-btn{white-space:nowrap;padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);cursor:pointer;font-size:0.75rem;font-family:'Noto Sans JP';transition:all 0.2s;flex-shrink:0;}
+  .filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,212,170,0.1);}
+  .qa-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+  .qa-q{padding:15px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .qa-q-text{font-size:0.87rem;font-weight:500;flex:1;line-height:1.5;}
+  .qa-arrow{color:var(--accent);font-size:0.75rem;flex-shrink:0;transition:transform 0.2s;margin-top:3px;}
+  .qa-item.open .qa-arrow{transform:rotate(180deg);}
+  .qa-a{display:none;padding:14px 16px 16px;font-size:0.83rem;line-height:1.85;color:var(--text-dim);border-top:1px solid var(--border);}
+  .qa-item.open .qa-a{display:block;}
+  .qa-tag{font-size:0.65rem;padding:2px 8px;border-radius:20px;background:rgba(0,212,170,0.12);color:var(--accent);display:inline-block;margin-bottom:10px;}
+  .qa-point{background:var(--surface2);border-radius:6px;padding:10px 12px;margin-top:10px;font-size:0.82rem;}
+  .qa-point b{color:var(--accent);}
+  .qa-count{font-size:0.75rem;color:var(--text-dim);margin-bottom:10px;}
+  /* TYPE SELECTOR */
+  .type-sel-btn{padding:10px 14px;border-radius:10px;border:2px solid color-mix(in srgb,var(--tc) 50%,transparent);background:color-mix(in srgb,var(--tc) 10%,transparent);color:var(--tc);cursor:pointer;font-size:0.84rem;font-family:'Noto Sans JP';font-weight:700;transition:all 0.2s;text-align:left;line-height:1.3;}
+  .type-sel-btn:hover{background:color-mix(in srgb,var(--tc) 20%,transparent);transform:translateY(-1px);}
+  .alert{padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:0.85rem;}
+  .alert-success{background:rgba(0,212,170,0.15);border:1px solid rgba(0,212,170,0.3);color:var(--accent);}
+  /* 日替わり名言バナー */
+  .daily-quote-bar{position:fixed;top:60px;left:0;right:0;z-index:90;background:linear-gradient(135deg,rgba(60,20,140,0.85) 0%,rgba(0,80,60,0.7) 100%);backdrop-filter:blur(14px);border-bottom:1px solid rgba(180,120,255,0.3);padding:12px 18px;cursor:pointer;}
+  .daily-quote-inner{display:flex;flex-direction:column;gap:3px;}
+  .daily-quote-label{font-size:0.6rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase;font-family:'Oswald',sans-serif;opacity:0.9;}
+  .daily-quote-text{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:600;color:#fff;line-height:1.35;letter-spacing:0.5px;text-shadow:0 0 20px rgba(180,120,255,0.5);}
+  .daily-quote-author{font-size:0.72rem;color:var(--accent);letter-spacing:1px;font-weight:700;margin-top:2px;}
+  /* ページトップをバナー分下げる */
+  .page{padding-top:148px;}
+  /* 名言・エピソードカード */
+  .episode-card{background:var(--surface);border:1px solid rgba(140,80,255,0.2);border-radius:14px;margin-bottom:14px;overflow:hidden;}
+  .episode-card-header{padding:14px 16px;display:flex;align-items:center;gap:12px;}
+  .episode-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+  .episode-name{font-size:0.87rem;font-weight:700;margin-bottom:2px;}
+  .episode-role{font-size:0.7rem;color:var(--text-dim);}
+  .episode-body{padding:0 16px 16px;}
+  .episode-quote{font-size:0.88rem;line-height:1.85;color:var(--text);border-left:3px solid var(--accent);padding-left:12px;margin-bottom:10px;font-style:italic;}
+  .episode-story{font-size:0.82rem;line-height:1.8;color:var(--text-dim);}
+  .episode-lesson{background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.2);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:0.8rem;color:var(--text);}
+  .episode-lesson b{color:var(--accent);}
+  .episode-tag{font-size:0.65rem;padding:2px 8px;border-radius:20px;background:rgba(140,80,255,0.2);color:#c0a0ff;display:inline-block;margin-right:4px;margin-bottom:8px;}
+  .ep-filter-wrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;}
+  .ep-filter-btn{white-space:nowrap;padding:7px 14px;border-radius:20px;border:1px solid rgba(140,80,255,0.3);background:rgba(140,80,255,0.08);color:var(--text-dim);cursor:pointer;font-size:0.75rem;font-family:'Noto Sans JP';transition:all 0.2s;flex-shrink:0;}
+  .ep-filter-btn:hover,.ep-filter-btn.active{border-color:#a070ff;color:#d0b0ff;background:rgba(140,80,255,0.2);}
+  ::-webkit-scrollbar{width:4px;height:4px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">MIND FIELD <span>BASEBALL MENTAL TRAINING</span></div>
+  <div style="font-size:0.8rem;color:var(--text-dim)" id="current-date"></div>
+</div>
+
+<!-- 日替わり名言バナー -->
+<div class="daily-quote-bar" onclick="nextQuote()">
+  <div class="daily-quote-inner">
+    <div class="daily-quote-label">💬 TODAY'S WORDS</div>
+    <div class="daily-quote-text" id="daily-quote-text"></div>
+    <div class="daily-quote-author" id="daily-quote-author"></div>
+  </div>
+</div>
+
+<!-- PAGE 1: ルーティン & 目標 -->
+<div class="page active" id="page-routine">
+  <div class="container">
+    <div class="section-title">ROUTINE & GOAL</div>
+    <div class="section-sub">試合前ルーティンと目標管理</div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('rt1')">📋 今日</div>
+      <div class="tab" onclick="switchTab('rt2')">➕ 候補</div>
+      <div class="tab" onclick="switchTab('rt3')">🎯 目標</div>
+    </div>
+    <div class="tab-content active" id="rt1">
+      <div class="card">
+        <div class="card-title">今日のルーティン <span id="routine-progress" style="color:var(--accent);float:right"></span></div>
+        <ul class="routine-list" id="routine-list"></ul>
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+          <input class="input" id="routine-input" placeholder="カスタム追加..." style="margin-bottom:0;flex:1"/>
+          <button class="btn btn-outline btn-sm" onclick="addRoutineCustom()">追加</button>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="resetRoutines()" style="font-size:0.8rem;padding:10px">チェックをリセット</button>
+      <div id="routine-alert" style="margin-top:10px"></div>
+    </div>
+    <div class="tab-content" id="rt2">
+      <div class="card" style="padding:16px">
+        <div style="font-size:0.82rem;color:var(--text);margin-bottom:16px">タップでルーティンに追加。追加済みはグレー表示。</div>
+        <div id="cand-container"></div>
+      </div>
+    </div>
+    <div class="tab-content" id="rt3">
+      <div class="card">
+        <div class="card-title">新しい目標</div>
+        <label class="label">目標タイプ</label>
+        <select class="input" id="goal-type" style="cursor:pointer">
+          <option value="試合">試合目標</option>
+          <option value="技術">技術目標</option>
+          <option value="メンタル">メンタル目標</option>
+          <option value="身体">身体目標</option>
+        </select>
+        <label class="label">目標内容</label>
+        <input class="input" id="goal-title" placeholder="例: 四球を出さずに5回完投する"/>
+        <label class="label">達成期限</label>
+        <input class="input" type="date" id="goal-date"/>
+        <button class="btn" onclick="addGoal()">目標を設定する</button>
+      </div>
+      <div id="goal-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: 呼吸法 -->
+<div class="page" id="page-breath">
+  <div class="container">
+    <div class="section-title">BREATHING</div>
+    <div class="section-sub">集中・リラクゼーション呼吸法</div>
+    <div class="breath-methods">
+      <div class="method-card active" onclick="selectMethod(this,'4-7-8','4-7-8呼吸法','集中とリラックスの両立')">
+        <div class="method-name">4-7-8法</div><div class="method-desc">試合前の集中に</div>
+      </div>
+      <div class="method-card" onclick="selectMethod(this,'box','ボックス呼吸','均等な4拍リズム')">
+        <div class="method-name">ボックス法</div><div class="method-desc">緊張を和らげる</div>
+      </div>
+      <div class="method-card" onclick="selectMethod(this,'resonance','共鳴呼吸','HRV最適化')">
+        <div class="method-name">共鳴呼吸</div><div class="method-desc">パフォーマンス安定</div>
+      </div>
+      <div class="method-card" onclick="selectMethod(this,'fire','火の呼吸','活性化・覚醒')">
+        <div class="method-name">火の呼吸</div><div class="method-desc">試合直前の活性化</div>
+      </div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-title" id="method-name-label">4-7-8呼吸法</div>
+      <div style="font-size:0.8rem;color:var(--text);margin-bottom:20px" id="method-desc-label">集中とリラックスの両立</div>
+      <div class="breath-circle-wrap">
+        <div class="breath-circle" id="breath-circle">
+          <div class="breath-label" id="breath-phase-label">準備</div>
+          <div class="breath-count" id="breath-count">-</div>
+        </div>
+        <div style="font-size:0.8rem;color:var(--text);margin-top:16px" id="breath-step-label">ボタンを押してスタート</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn btn-outline" onclick="startBreath()">▶ スタート</button>
+        <button class="btn btn-outline" style="border-color:var(--accent2);color:var(--accent2)" onclick="stopBreath()">■ 停止</button>
+      </div>
+      <div style="margin-top:16px;color:var(--text);font-size:0.8rem">セット数: <span id="breath-sets" style="color:var(--accent);font-size:1.2rem;font-family:Oswald">0</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">やり方</div>
+      <div style="font-size:0.85rem;line-height:1.85;color:var(--text)" id="breath-instructions">
+        ① 背筋を伸ばして座るか立つ<br>② 鼻から4秒かけてゆっくり吸う<br>③ 息を7秒止める<br>④ 口から8秒かけて完全に吐き出す<br>⑤ これを4〜6セット繰り返す
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: メンタル基礎 -->
+<div class="page" id="page-basics">
+  <div class="container">
+    <div class="section-title">MENTAL BASICS</div>
+    <div class="section-sub">メンタルの基礎知識を学ぶ</div>
+    <div class="basics-nav">
+      <button class="basics-nav-btn active" onclick="switchBasics(this,'b1')">🧠 メンタルとは</button>
+      <button class="basics-nav-btn" onclick="switchBasics(this,'b2')">⚡ 強い・弱いとは</button>
+      <button class="basics-nav-btn" onclick="switchBasics(this,'b3')">💪 強くする方法</button>
+      <button class="basics-nav-btn" onclick="switchBasics(this,'b4')">🎯 集中の科学</button>
+      <button class="basics-nav-btn" onclick="switchBasics(this,'b5')">😤 感情と競技</button>
+      <button class="basics-nav-btn" onclick="switchBasics(this,'b6')">🔁 習慣とルーティン</button>
+    </div>
+
+    <!-- B1: メンタルとは -->
+    <div class="basics-section active" id="b1">
+      <div class="basics-hero">
+        <div class="basics-hero-title">🧠 スポーツにおける「メンタル」とは何か</div>
+        <div class="basics-hero-text">
+          メンタルとは「心の働き全体」を指します。野球においては、<b>認知・感情・意思・集中・自信・動機</b>など、プレーに影響を与えるすべての心理的な要素を含みます。「根性」や「気合い」とは異なり、科学的に訓練・強化できるスキルです。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">📌 メンタルはなぜ重要か</div>
+        <div class="basics-block-text">
+          スポーツ科学の研究では、<b>同じ技術レベルの選手同士の試合はメンタル面が勝敗を分ける</b>とされています。プロ野球の世界でも「打率3割」は「7割失敗する」ということであり、失敗との向き合い方こそが選手の長期的なパフォーマンスを決定します。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">🔬 メンタルを構成する主な要素</div>
+        <ul class="basics-list">
+          <li><span><b>集中力：</b>今この瞬間に注意を向け続ける能力。試合中にどれだけ「今」にいられるか。</span></li>
+          <li><span><b>自己効力感：</b>「自分にはできる」という信念。成功体験の積み重ねで育まれる。</span></li>
+          <li><span><b>感情調整：</b>怒り・不安・緊張などを認識し、パフォーマンスに活かす能力。</span></li>
+          <li><span><b>動機づけ：</b>なぜ野球をするのか、という内側からの原動力。</span></li>
+          <li><span><b>レジリエンス：</b>失敗・逆境から立ち直り、前進し続ける力。</span></li>
+          <li><span><b>目標設定：</b>具体的な方向性を持ち、行動を継続する力。</span></li>
+          <li><span><b>チームワーク：</b>他者と信頼関係を築き、集団として機能する力。</span></li>
+        </ul>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">💡 メンタルと身体の関係</div>
+        <div class="basics-block-text">
+          心と体は一体です。緊張すると筋肉が硬直し、呼吸が浅くなり、視野が狭まります。逆に、<b>呼吸をコントロールすることで心拍数が下がり、脳への血流が改善され、冷静さを取り戻せます。</b>このため呼吸法はメンタルトレーニングの最も基本的なツールとされています。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">📖 知っておきたい用語</div>
+        <ul class="basics-list">
+          <li><span><b>ゾーン（フロー状態）：</b>すべてが自動的に動き、最高のパフォーマンスが出る意識状態。</span></li>
+          <li><span><b>覚醒水準：</b>緊張・リラックスの度合い。高すぎても低すぎてもパフォーマンスは落ちる。</span></li>
+          <li><span><b>セルフトーク：</b>自分自身に語りかける言葉。ポジティブなセルフトークは自信と集中を高める。</span></li>
+          <li><span><b>イメージトレーニング：</b>脳内でリアルに動作を再現する練習。実際の神経回路を活性化できる。</span></li>
+          <li><span><b>ルーティン：</b>決まった手順の行動。脳を集中モードに切り替えるスイッチになる。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- B2: 強い・弱いとは -->
+    <div class="basics-section" id="b2">
+      <div class="basics-hero">
+        <div class="basics-hero-title">⚡ 「メンタルが強い・弱い」とは何か</div>
+        <div class="basics-hero-text">
+          「メンタルが強い」とは<b>失敗しないことではなく、失敗しても素早く立ち直り、プレッシャー下でも自分のプレーができる能力</b>のことです。これは生まれ持った性格ではなく、訓練で身につくスキルです。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">❌ よくある誤解</div>
+        <ul class="basics-list">
+          <li><span>「感情を出さないのがメンタルが強い」→ 感情を適切に処理できることが強さ</span></li>
+          <li><span>「怖いと感じない人が強い」→ 怖さを感じながらも行動できることが強さ</span></li>
+          <li><span>「我慢強い人がメンタルが強い」→ 我慢ではなく柔軟に対処できることが強さ</span></li>
+          <li><span>「メンタルは生まれつき決まっている」→ トレーニングで必ず向上する</span></li>
+        </ul>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">比較：メンタルが弱い状態 vs 強い状態</div>
+        <div class="basics-compare">
+          <div class="basics-compare-col weak">
+            <h4>😰 弱い状態</h4>
+            <p>
+              ・失敗を長く引きずる<br>
+              ・結果ばかりを気にする<br>
+              ・プレッシャーで体が固まる<br>
+              ・自分を責め続ける<br>
+              ・他者の目が常に気になる<br>
+              ・「どうせ自分は」と思う<br>
+              ・不安が止まらない
+            </p>
+          </div>
+          <div class="basics-compare-col strong">
+            <h4>💪 強い状態</h4>
+            <p>
+              ・失敗を素早くリセット<br>
+              ・プロセスに集中できる<br>
+              ・緊張を力に変える<br>
+              ・失敗から学べる<br>
+              ・自分の基準を持つ<br>
+              ・「やってきた」と思える<br>
+              ・今この瞬間にいられる
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">🔑 メンタルの強さを決める3つの柱</div>
+        <div class="basics-step">
+          <div class="basics-step-num">1</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">リカバリー力（回復力）</div>
+            <div class="basics-step-text">エラー・三振・四球など失敗から次のプレーまでに素早く気持ちを切り替える力。プロでも「立ち直りが早い選手」が長く活躍する。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">2</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">フォーカス力（集中力）</div>
+            <div class="basics-step-text">今この1球・1打席だけに注意を向け続ける力。過去や未来ではなく「今」を生きられること。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">3</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">自己効力感（自信）</div>
+            <div class="basics-step-text">「自分はできる」という確信。これは根拠のない自信ではなく、「準備してきた」という事実から生まれる。</div>
+          </div>
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">📊 覚醒水準と最高パフォーマンスの関係</div>
+        <div class="basics-block-text">
+          緊張（覚醒）の度合いとパフォーマンスの関係は「逆U字型」です。<br><br>
+          <b>低覚醒（眠い・やる気ない）→</b> パフォーマンス低下<br>
+          <b>適度な覚醒（程よい緊張）→</b> 最高パフォーマンス（ゾーン）<br>
+          <b>高覚醒（パニック・ガチガチ）→</b> パフォーマンス低下<br><br>
+          目標は「緊張をなくす」ことではなく、<b>「自分の最適覚醒水準を知り、そこに持っていく」</b>ことです。呼吸法・ルーティン・セルフトークはこの調整ツールです。
+        </div>
+      </div>
+    </div>
+
+    <!-- B3: 強くする方法 -->
+    <div class="basics-section" id="b3">
+      <div class="basics-hero">
+        <div class="basics-hero-title">💪 メンタルを強くする具体的な方法</div>
+        <div class="basics-hero-text">
+          メンタルは技術と同じです。<b>知識を学び → 練習で身につけ → 試合で実践する</b>というサイクルを繰り返すことで必ず向上します。「才能」ではなく「訓練」の問題です。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">① ルーティンを作る</div>
+        <div class="basics-block-text">
+          試合前・打席前・投球前に毎回同じ行動手順（ルーティン）を繰り返すことで、脳が「このパターン＝集中モード」と学習します。世界的選手はほぼ全員、独自のルーティンを持っています。
+        </div>
+        <div class="basics-quote">「ルーティンは、心を整える儀式である。」</div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">② 呼吸をコントロールする</div>
+        <div class="basics-block-text">
+          呼吸は唯一、意識的にコントロールできる自律神経システムです。ゆっくり深く吐くことで副交感神経が優位になり、心拍数が下がり、筋肉の緊張がほぐれます。<b>4-7-8呼吸・ボックス呼吸・共鳴呼吸</b>を毎日練習することで、試合中でも素早く落ち着ける状態を作れます。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">③ セルフトークを鍛える</div>
+        <div class="basics-block-text">
+          人は1日に数万回の自己対話をしています。その言葉がネガティブかポジティブかで、パフォーマンスは大きく変わります。<br><br>
+          <b>悪い例：</b>「また打てなかったら…」「ビビるな」<br>
+          <b>良い例：</b>「見る」「腕を振る」「準備できた」<br><br>
+          短く・肯定的・現在形の言葉を場面ごとに用意し、練習から繰り返すことで条件反射化します。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">④ イメージトレーニングを行う</div>
+        <div class="basics-block-text">
+          脳は「リアルな体験」と「鮮明なイメージ」を区別できません。毎日5〜10分、五感を使って「うまくいく場面」を繰り返しイメージすることで、実際のプレーに近い神経回路が形成されます。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">⑤ 成功体験を記録・蓄積する</div>
+        <div class="basics-block-text">
+          「自分はできる」という自信は、成功体験の蓄積から生まれます。毎日の練習後に「今日よかったこと1つ」を言語化して記録する習慣が、自己効力感を高める最も確実な方法です。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">⑥ 目標を正しく設定する</div>
+        <div class="basics-block-text">
+          「優勝する」だけでは行動に結びつきません。<b>結果目標（何を達成するか）× プロセス目標（毎日何をするか）</b>の両方を設定することが重要です。プロセス目標は毎日の練習で達成できるレベルに設定します。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">⑦ マインドフルネスを実践する</div>
+        <div class="basics-block-text">
+          「今この瞬間に意識を向ける」練習です。1日5分、静かに座り呼吸だけに注意を向けることを継続すると、試合中の「余計な考え」に気づいて手放す能力が向上します。NBAやMLBでも多くのチームが取り入れています。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">⑧ リセットルーティンを持つ</div>
+        <div class="basics-block-text">
+          エラーや失点の後、素早く気持ちをリセットする手順を決めておきます。<br><br>
+          例：グラブを叩く → 深呼吸1回 → 「次」と声に出す → 構え直す<br><br>
+          この手順を練習から繰り返すことで、試合の本番でも自動的に動けるようになります。
+        </div>
+      </div>
+    </div>
+
+    <!-- B4: 集中の科学 -->
+    <div class="basics-section" id="b4">
+      <div class="basics-hero">
+        <div class="basics-hero-title">🎯 集中力の科学</div>
+        <div class="basics-hero-text">
+          「集中する」とは<b>限られた注意資源を、今最も重要なことだけに向ける</b>ことです。人間の注意は有限であり、正しく管理することで初めてパフォーマンスに活かせます。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">注意の4種類（スポーツ心理学）</div>
+        <ul class="basics-list">
+          <li><span><b>広い外的注意：</b>グラウンド全体を把握する（守備の状況確認など）</span></li>
+          <li><span><b>狭い外的注意：</b>1点に集中する（ボール・リリースポイントだけを見る）</span></li>
+          <li><span><b>広い内的注意：</b>戦略・配球を考える（投手が配球を組み立てるとき）</span></li>
+          <li><span><b>狭い内的注意：</b>自分の感覚を確認する（フォームの感覚チェック）</span></li>
+        </ul>
+        <div class="basics-block-text" style="margin-top:10px">状況によって使い分けることが重要です。打席では<b>「狭い外的注意」（ボールだけを見る）</b>が基本です。</div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">集中を妨げる3つの敵</div>
+        <div class="basics-step">
+          <div class="basics-step-num">1</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">過去への後悔</div>
+            <div class="basics-step-text">「さっきエラーした」「前の打席で三振した」という思考が今のプレーの注意を奪う。対策：「今」という言葉でリセット。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">2</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">未来への不安</div>
+            <div class="basics-step-text">「また失敗したら」「負けたらどうしよう」という思考。対策：キューワードで注意を「今の動作」に引き戻す。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">3</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">外的な注意散漫</div>
+            <div class="basics-step-text">観客・応援・審判の判定など外部からの刺激。対策：事前に「外の刺激は流す」と決めておく。</div>
+          </div>
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">🔑 集中のON/OFFを使い分ける</div>
+        <div class="basics-block-text">
+          試合中ずっと100%集中することは不可能です。プロ選手も意図的に集中のON/OFFを切り替えています。<br><br>
+          <b>ONのタイミング：</b>投球モーションに入る瞬間・打席に入る瞬間・打球が来た瞬間<br>
+          <b>OFFのタイミング：</b>イニング間・打席と打席の間・守備でボールが来ていないとき<br><br>
+          ルーティンは「OFFからONへの切り替えスイッチ」として機能します。
+        </div>
+      </div>
+    </div>
+
+    <!-- B5: 感情と競技 -->
+    <div class="basics-section" id="b5">
+      <div class="basics-hero">
+        <div class="basics-hero-title">😤 感情とスポーツパフォーマンスの関係</div>
+        <div class="basics-hero-text">
+          感情はパフォーマンスの敵ではありません。<b>感情を「認識し・理解し・活用する」</b>ことで、最大のパフォーマンスに変換できます。感情を押し込めることと、感情をコントロールすることは別物です。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">緊張・不安の正体</div>
+        <div class="basics-block-text">
+          緊張は「交感神経の活性化」によって引き起こされます。心拍数上昇・呼吸が浅くなる・筋肉の緊張・発汗など。これは<b>身体が「高いパフォーマンスを出す準備をしている」サイン</b>でもあります。<br><br>
+          ハーバード大学の研究では、「緊張は体の準備だ」と解釈した被験者は、「緊張は敵だ」と解釈した被験者よりも高いパフォーマンスを発揮しました。<b>解釈を変えるだけで結果が変わります。</b>
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">怒りとパフォーマンス</div>
+        <div class="basics-block-text">
+          怒り（例：審判の判定への不満・エラーへの自己嫌悪）は、注意を「今の課題」から「怒りの対象」に移動させます。短期的には覚醒水準を上げる効果がありますが、持続すると判断力・視野の両方が低下します。<br><br>
+          <b>対処法：</b>怒りを「感じている」と認識するだけで、怒りの強度は下がります（感情のラベリング）。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">スランプ時の感情パターン</div>
+        <ul class="basics-list">
+          <li><span>焦り → 余計な力みを生む → さらにミスが増える（悪循環）</span></li>
+          <li><span>自己批判 → 自信の低下 → 消極的なプレーになる</span></li>
+          <li><span>他者比較 → 自分の弱点への注意過多 → 強みが発揮できない</span></li>
+        </ul>
+        <div class="basics-block-text" style="margin-top:10px">
+          <b>解決策：</b>感情を言語化し（「今自分は焦っている」）、プロセスへの注意を意図的に戻す。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">感情調整の3ステップ</div>
+        <div class="basics-step">
+          <div class="basics-step-num">1</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">認識（ラベリング）</div>
+            <div class="basics-step-text">「今自分は○○を感じている」と言葉にする。感情は認識されるだけで強度が下がる。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">2</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">解釈の変換</div>
+            <div class="basics-step-text">「緊張している→準備できている」「怖い→大事な場面だ」と意味を変える。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">3</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">身体からのアプローチ</div>
+            <div class="basics-step-text">深呼吸・肩の力抜き・脱力などで身体から感情を整える（心身一体の活用）。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B6: 習慣とルーティン -->
+    <div class="basics-section" id="b6">
+      <div class="basics-hero">
+        <div class="basics-hero-title">🔁 習慣とルーティンの科学</div>
+        <div class="basics-hero-text">
+          脳は繰り返し行われた行動を「自動化」しようとします。この仕組みを利用することで、<b>プレッシャーがかかる場面でも意識しなくても最高のパフォーマンスが出る状態</b>を作れます。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">習慣のループ（神経科学）</div>
+        <div class="basics-block-text">
+          あらゆる習慣は「<b>きっかけ → ルーティン → 報酬</b>」の3つのステップで形成されます。<br><br>
+          例（試合前ルーティンの場合）：<br>
+          <b>きっかけ：</b>打席に入るコール → <b>ルーティン：</b>素振り・深呼吸・キューワード → <b>報酬：</b>集中した感覚・落ち着き<br><br>
+          この繰り返しにより、「打席コール」を聞いただけで自動的に集中モードに入れるようになります。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">習慣化に必要な期間</div>
+        <div class="basics-block-text">
+          「習慣は21日で身につく」という説がありますが、これは誤りです。ロンドン大学の研究では、平均<b>66日</b>（18日〜254日）かかることが示されています。<br><br>
+          重要なのは：<b>小さく始める・毎日続ける・既存の習慣にくっつける</b>の3つです。
+        </div>
+      </div>
+      <div class="basics-block">
+        <div class="basics-block-title">効果的なルーティンの作り方</div>
+        <div class="basics-step">
+          <div class="basics-step-num">1</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">3〜5ステップで設計する</div>
+            <div class="basics-step-text">複雑すぎると崩れる。シンプルで再現しやすいものが最良。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">2</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">身体・呼吸・言葉の3要素を含める</div>
+            <div class="basics-step-text">例：素振り（身体）→ 深呼吸（呼吸）→「見る」と唱える（言葉）</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">3</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">練習から100%本番と同じ手順で行う</div>
+            <div class="basics-step-text">練習で何百回も繰り返さないと本番では機能しない。</div>
+          </div>
+        </div>
+        <div class="basics-step">
+          <div class="basics-step-num">4</div>
+          <div class="basics-step-body">
+            <div class="basics-step-title">崩れても「今から再開」と宣言する</div>
+            <div class="basics-step-text">完璧主義を捨て、崩れたことに気づいて再開する柔軟性が習慣継続の鍵。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: Q&A + タイプ別 -->
+<div class="page" id="page-qa">
+  <div class="container">
+    <div class="tabs" style="margin-bottom:16px">
+      <div class="tab active" onclick="switchQATab('qa-tab-qa')">❓ Q&amp;A</div>
+      <div class="tab" onclick="switchQATab('qa-tab-type')">🧩 タイプ別</div>
+    </div>
+
+    <!-- Q&Aタブ -->
+    <div id="qa-tab-qa">
+      <div class="section-title">MENTAL Q&A</div>
+      <div class="section-sub">メンタルトレーニング質問集</div>
+      <input class="input" id="qa-search" placeholder="🔍 キーワードで検索..." oninput="renderQA()" style="margin-bottom:14px"/>
+      <div class="filter-wrap">
+        <button class="filter-btn active" onclick="filterQA(this,'all')">すべて</button>
+        <button class="filter-btn" onclick="filterQA(this,'試合前')">⚾ 試合前</button>
+        <button class="filter-btn" onclick="filterQA(this,'集中')">🎯 集中力</button>
+        <button class="filter-btn" onclick="filterQA(this,'スランプ')">📉 スランプ</button>
+        <button class="filter-btn" onclick="filterQA(this,'プレッシャー')">💪 プレッシャー</button>
+        <button class="filter-btn" onclick="filterQA(this,'自信')">⭐ 自信</button>
+        <button class="filter-btn" onclick="filterQA(this,'チーム')">🤝 チーム</button>
+        <button class="filter-btn" onclick="filterQA(this,'コーチ')">📋 コーチ向け</button>
+        <button class="filter-btn" onclick="filterQA(this,'メンタル習慣')">🔄 習慣化</button>
+        <button class="filter-btn" onclick="filterQA(this,'イメージ')">💭 イメージ</button>
+      </div>
+      <div class="qa-count" id="qa-count"></div>
+      <div id="qa-list"></div>
+    </div>
+
+    <!-- タイプ別タブ -->
+    <div id="qa-tab-type" style="display:none">
+      <div class="section-title">TYPE CHECK</div>
+      <div class="section-sub">自分のメンタルタイプを選んで対処法を確認</div>
+      <div style="font-size:0.84rem;color:var(--text);margin-bottom:18px;line-height:1.7">当てはまるタイプをタップすると、原因・即効対処法・根本改善法が表示されます。</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+        <button class="type-sel-btn" style="--tc:#ff9070" onclick="showType('t1')">😰 緊張しやすい</button>
+        <button class="type-sel-btn" style="--tc:#ff7070" onclick="showType('t2')">😤 カッとなりやすい</button>
+        <button class="type-sel-btn" style="--tc:#a090ff" onclick="showType('t3')">😶 集中力が続かない</button>
+        <button class="type-sel-btn" style="--tc:#ffc840" onclick="showType('t4')">😔 自信がない・消極的</button>
+        <button class="type-sel-btn" style="--tc:#50c878" onclick="showType('t5')">😩 引きずりやすい</button>
+        <button class="type-sel-btn" style="--tc:#00d4ff" onclick="showType('t6')">😐 やる気が出ない</button>
+        <button class="type-sel-btn" style="--tc:#c864ff" onclick="showType('t7')">🤯 考えすぎ・完璧主義</button>
+        <button class="type-sel-btn" style="--tc:#ffa030" onclick="showType('t8')">😟 プレッシャーに弱い</button>
+        <button class="type-sel-btn" style="--tc:#64dcb4" onclick="showType('t9')">😞 スランプが長引く</button>
+        <button class="type-sel-btn" style="--tc:#ff78a0" onclick="showType('t10')">😫 他人の目が気になる</button>
+        <button class="type-sel-btn" style="--tc:#ffb060" onclick="showType('t11')">🤥 嘘をついてしまう・誤魔化してしまう</button>
+      </div>
+      <div id="type-detail" style="display:none">
+        <div id="type-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: 名言・エピソード -->
+<div class="page" id="page-episode">
+  <div class="container">
+    <div class="section-title">WORDS & STORIES</div>
+    <div class="section-sub">選手・指導者の名言とメンタルエピソード</div>
+    <div class="ep-filter-wrap">
+      <button class="ep-filter-btn active" onclick="filterEp(this,'all')">すべて</button>
+      <button class="ep-filter-btn" onclick="filterEp(this,'集中')">🎯 集中</button>
+      <button class="ep-filter-btn" onclick="filterEp(this,'逆境')">🔥 逆境</button>
+      <button class="ep-filter-btn" onclick="filterEp(this,'自信')">⭐ 自信</button>
+      <button class="ep-filter-btn" onclick="filterEp(this,'努力')">💪 努力</button>
+      <button class="ep-filter-btn" onclick="filterEp(this,'失敗')">📉 失敗</button>
+      <button class="ep-filter-btn" onclick="filterEp(this,'チーム')">🤝 チーム</button>
+      <button class="ep-filter-btn" onclick="filterEp(this,'ルーティン')">🔁 ルーティン</button>
+    </div>
+    <div id="episode-list"></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="switchPage('routine')" id="nav-routine"><span class="icon">📋</span>ルーティン</button>
+  <button class="nav-btn" onclick="switchPage('breath')" id="nav-breath"><span class="icon">💨</span>呼吸法</button>
+  <button class="nav-btn" onclick="switchPage('basics')" id="nav-basics"><span class="icon">🧠</span>基礎知識</button>
+  <button class="nav-btn" onclick="switchPage('qa')" id="nav-qa"><span class="icon">❓</span>Q&amp;A</button>
+  <button class="nav-btn" onclick="switchPage('episode')" id="nav-episode"><span class="icon">💬</span>名言</button>
+</nav>
+
+<script>
+const S={
+  routines:JSON.parse(localStorage.getItem('mf_routines')||'[]'),
+  goals:JSON.parse(localStorage.getItem('mf_goals')||'[]'),
+  breathMethod:'4-7-8',
+  breathPhases:{
+    '4-7-8':[{l:'吸う',s:4},{l:'止める',s:7},{l:'吐く',s:8}],
+    'box':[{l:'吸う',s:4},{l:'止める',s:4},{l:'吐く',s:4},{l:'止める',s:4}],
+    'resonance':[{l:'吸う',s:5},{l:'吐く',s:5}],
+    'fire':[{l:'吸う',s:1},{l:'吐く',s:1}]
+  },
+  breathInstr:{
+    '4-7-8':'① 背筋を伸ばして座るか立つ<br>② 鼻から4秒かけてゆっくり吸う<br>③ 息を7秒止める<br>④ 口から8秒かけて完全に吐き出す<br>⑤ 4〜6セット繰り返す',
+    'box':'① 背筋を伸ばす<br>② 鼻から4秒吸う<br>③ 4秒止める<br>④ 4秒で吐く<br>⑤ 4秒止める<br>⑥ 6〜8セット繰り返す',
+    'resonance':'① リラックスした姿勢で<br>② 鼻から5秒吸う<br>③ 鼻または口から5秒吐く<br>④ 10〜20分継続でHRVが最適化',
+    'fire':'① 両腕を肩の高さに<br>② 鼻から素早く吸い腕を下げる<br>③ 鼻から素早く吐き腕を上げる<br>④ 20〜30回（過換気注意）'
+  },
+  breathSets:0
+};
+let breathInterval=null,breathPhaseIdx=0,breathSecLeft=0,breathRunning=false;
+
+function switchPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('nav-'+p).classList.add('active');
+  if(p==='qa') renderQA();
+  if(p==='routine') renderCandidates();
+  if(p==='episode') renderEpisodes();
+}
+function switchTab(id){
+  const page=document.getElementById(id).closest('.page');
+  page.querySelectorAll('.tab').forEach((t,i)=>{
+    const on=t.getAttribute('onclick').includes("'"+id+"'");
+    t.classList.toggle('active',on);
+    const c=page.querySelectorAll('.tab-content')[i];
+    if(c) c.classList.toggle('active',on);
+  });
+  if(id==='rt2') renderCandidates();
+}
+function switchBasics(btn,id){
+  document.querySelectorAll('.basics-nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.basics-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function switchQATab(id){
+  const page=document.getElementById('page-qa');
+  page.querySelectorAll('.tab').forEach(t=>{
+    t.classList.toggle('active',t.getAttribute('onclick').includes("'"+id+"'"));
+  });
+  document.getElementById('qa-tab-qa').style.display=(id==='qa-tab-qa')?'block':'none';
+  document.getElementById('qa-tab-type').style.display=(id==='qa-tab-type')?'block':'none';
+  if(id==='qa-tab-qa') renderQA();
+}
+
+const now=new Date();
+document.getElementById('current-date').textContent=`${now.getMonth()+1}月${now.getDate()}日`;
+const gd=document.getElementById('goal-date');
+if(gd) gd.valueAsDate=new Date(Date.now()+7*86400000);
+
+// CANDIDATES
+const CANDS=[
+  {cat:'🧠 メンタル準備',items:['今日の目標を声に出して確認する','「自分はできる」とセルフトークを3回繰り返す','今日フォーカスする1点だけを決める','ポジティブな試合場面を30秒間イメージする','試合終了後の達成感をイメージする','キューワードを心の中で唱える','ネガティブな考えを「でも自分はやってきた」に変換する','感謝の言葉を心の中で言う（仲間・道具・グラウンドへ）','深呼吸しながら「今この瞬間に集中」と唱える']},
+  {cat:'💨 呼吸・リラクゼーション',items:['4-7-8呼吸を4セット行う','ボックス呼吸を5セット行う','腹式呼吸を10回行う','肩を大きく上げて一気に落とす（×3回）','ゆっくり深呼吸しながら全身の力を抜く','手首・足首をぶらぶらさせて脱力する','目を閉じて1分間静止する','共鳴呼吸（5秒吸う→5秒吐く）を10回']},
+  {cat:'🏃 身体準備',items:['ダイナミックストレッチ15分','素振り30スウィング（フォーム確認）','ゆっくりジョグ5分でウォームアップ','キャッチボール（近距離から徐々に距離を伸ばす）','ティーバッティング20球','ピッチャーはブルペンで調整投球','体のバランス確認（体重のかかり方・重心）','着替え・グラブ手入れ・道具チェック','股関節・肩甲骨のモビリティドリル']},
+  {cat:'⚾ 試合直前（15分前）',items:['相手ピッチャーの球種・特徴を確認する','守備でのシミュレーションをする','チームメートと声を出してコミュニケーション','ベンチで静かに集中する時間を2分取る','打席前ルーティンの手順を頭で確認する','リセットルーティンの手順を確認する','サインの確認をコーチと行う']},
+  {cat:'🌙 試合後・練習後',items:['今日の良かったプレーを1つ思い出す','次回改善したいことを1つだけ決める','チームメートに声をかけて振り返る','水分・栄養補給をすぐに行う','静的ストレッチ10分でクールダウン','明日の練習目標を決めて寝る','今日の「学び」を1行でまとめる']},
+  {cat:'📏 投手専用',items:['今日の配球プランを確認する','バッターのクセ・弱点をイメージする','マウンドに上がる前に深呼吸を1回','キャッチャーとサインの確認','ピンチでのリセット手順を頭に入れる','先発か中継か役割を明確にする','ウォームアップ球数を決めておく']},
+  {cat:'🏏 打者専用',items:['相手ピッチャーの配球パターンを確認','打席でのキューワードを1つ決める','素振りで今日のスウィングプランを確認','第1打席のシチュエーションをイメージ','バントのサインが出たときの準備をしておく','三振してもリセットするルーティンを確認']},
+];
+function renderCandidates(){
+  const c=document.getElementById('cand-container');
+  if(!c) return;
+  const added=S.routines.map(r=>r.text);
+  c.innerHTML=CANDS.map(cat=>`<div class="cand-section"><div class="cand-section-title">${cat.cat}</div><div class="cand-grid">${cat.items.map(item=>{const ia=added.includes(item);return`<button class="cand-btn${ia?' added':''}" onclick="${ia?'':'addFromCand(this,\''+item.replace(/'/g,"\\'")+'\')'}">${ia?'✓ ':''}${item}</button>`;}).join('')}</div></div>`).join('');
+}
+function addFromCand(btn,text){
+  if(S.routines.find(r=>r.text===text)) return;
+  S.routines.push({text,done:false}); saveRoutines(); renderRoutines(); renderCandidates();
+}
+
+if(S.routines.length===0){
+  ['深呼吸を10回する','今日の目標を声に出して確認する','ダイナミックストレッチ15分','ポジティブな試合場面を30秒間イメージする','チームメートと声を出してコミュニケーション'].forEach(t=>S.routines.push({text:t,done:false}));
+  saveRoutines();
+}
+function saveRoutines(){localStorage.setItem('mf_routines',JSON.stringify(S.routines));}
+function renderRoutines(){
+  const list=document.getElementById('routine-list');
+  const done=S.routines.filter(r=>r.done).length;
+  document.getElementById('routine-progress').textContent=S.routines.length?`${done}/${S.routines.length}`:'';
+  list.innerHTML=S.routines.map((r,i)=>`<li class="routine-item"><div class="routine-check ${r.done?'done':''}" onclick="toggleRoutine(${i})">${r.done?'✓':''}</div><span class="routine-text ${r.done?'done':''}">${r.text}</span><button class="routine-del" onclick="deleteRoutine(${i})">×</button></li>`).join('');
+}
+function addRoutineCustom(){const inp=document.getElementById('routine-input');const text=inp.value.trim();if(!text)return;S.routines.push({text,done:false});inp.value='';saveRoutines();renderRoutines();showAlert('routine-alert','追加しました！','success');}
+function toggleRoutine(i){S.routines[i].done=!S.routines[i].done;saveRoutines();renderRoutines();}
+function deleteRoutine(i){S.routines.splice(i,1);saveRoutines();renderRoutines();}
+function resetRoutines(){S.routines.forEach(r=>r.done=false);saveRoutines();renderRoutines();}
+renderRoutines();
+
+function saveGoals(){localStorage.setItem('mf_goals',JSON.stringify(S.goals));}
+function renderGoals(){
+  const c=document.getElementById('goal-list');
+  c.innerHTML=S.goals.map((g,i)=>`<div class="goal-item"><div class="goal-type">${g.type}</div><div class="goal-title">${g.title}</div><div class="goal-date">期限: ${g.date}</div><div class="progress-bar"><div class="progress-fill" style="width:${g.progress||0}%"></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:0.75rem;color:var(--text-dim)">達成度 ${g.progress||0}%</span><div style="display:flex;gap:6px"><button onclick="updateProgress(${i})" style="background:none;border:1px solid var(--accent);color:var(--accent);border-radius:4px;padding:4px 10px;font-size:0.72rem;cursor:pointer;font-family:'Noto Sans JP'">更新</button><button onclick="deleteGoal(${i})" style="background:none;border:1px solid #444;color:var(--text-dim);border-radius:4px;padding:4px 8px;font-size:0.72rem;cursor:pointer">削除</button></div></div></div>`).join('')||'<div style="color:var(--text-dim);font-size:0.85rem;text-align:center;padding:20px">目標がまだありません</div>';saveGoals();
+}
+function addGoal(){const type=document.getElementById('goal-type').value;const title=document.getElementById('goal-title').value.trim();const date=document.getElementById('goal-date').value;if(!title||!date)return;S.goals.push({type,title,date,progress:0});document.getElementById('goal-title').value='';renderGoals();}
+function updateProgress(i){const v=prompt('達成度を入力（0〜100）:',S.goals[i].progress||0);if(v===null)return;S.goals[i].progress=Math.min(100,Math.max(0,parseInt(v)||0));renderGoals();}
+function deleteGoal(i){S.goals.splice(i,1);renderGoals();}
+renderGoals();
+
+function selectMethod(el,method,name,desc){
+  document.querySelectorAll('.method-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');S.breathMethod=method;
+  document.getElementById('method-name-label').textContent=name;
+  document.getElementById('method-desc-label').textContent=desc;
+  document.getElementById('breath-instructions').innerHTML=S.breathInstr[method];
+  stopBreath();
+}
+function startBreath(){
+  if(breathRunning)return;
+  breathRunning=true;breathPhaseIdx=0;
+  const phases=S.breathPhases[S.breathMethod];
+  breathSecLeft=phases[0].s;updateBreathUI(phases);
+  breathInterval=setInterval(()=>{
+    breathSecLeft--;
+    if(breathSecLeft<=0){breathPhaseIdx++;if(breathPhaseIdx>=phases.length){breathPhaseIdx=0;S.breathSets++;document.getElementById('breath-sets').textContent=S.breathSets;}breathSecLeft=phases[breathPhaseIdx].s;}
+    updateBreathUI(phases);
+  },1000);
+}
+function updateBreathUI(phases){
+  const ph=phases[breathPhaseIdx];const prog=1-(breathSecLeft/ph.s);
+  document.getElementById('breath-phase-label').textContent=ph.l;
+  document.getElementById('breath-count').textContent=breathSecLeft;
+  document.getElementById('breath-step-label').textContent=`フェーズ ${breathPhaseIdx+1}/${phases.length}`;
+  const c=document.getElementById('breath-circle');
+  if(ph.l.includes('吸')){c.style.transform=`scale(${1+prog*0.3})`;c.style.boxShadow=`0 0 ${20+prog*30}px rgba(0,212,170,0.5)`;}
+  else if(ph.l.includes('吐')){c.style.transform=`scale(${1.3-prog*0.3})`;c.style.boxShadow=`0 0 ${50-prog*30}px rgba(0,212,170,0.3)`;}
+  else{c.style.transform='scale(1.15)';c.style.boxShadow='0 0 30px rgba(255,107,53,0.4)';}
+}
+function stopBreath(){
+  breathRunning=false;clearInterval(breathInterval);
+  const c=document.getElementById('breath-circle');
+  if(c){c.style.transform='scale(1)';c.style.boxShadow='';}
+  document.getElementById('breath-phase-label').textContent='準備';
+  document.getElementById('breath-count').textContent='-';
+  document.getElementById('breath-step-label').textContent='ボタンを押してスタート';
+}
+
+// Q&A DATA
+const QA=[
+  // 試合前
+  {cat:'試合前',q:'試合前に緊張しすぎてしまいます。どうすれば落ち着けますか？',a:'緊張は「体がパフォーマンスの準備をしている」サインです。完全になくそうとせず、「適度な緊張」に変換することが目標です。',p:['4-7-8呼吸を3〜4セット行う','「緊張している＝準備できている」とセルフトークで言葉を変える','試合前のルーティンを決めて毎回同じ手順で行動する','過去に成功した場面を30秒間イメージする','「緊張は自分の武器だ」という意味づけをする']},
+  {cat:'試合前',q:'試合当日の朝、何をすれば良い状態で試合に入れますか？',a:'試合当日の朝は「興奮しすぎず、沈みすぎず」のゾーンに自分を持っていくことが大切です。',p:['起床後すぐに今日の目標を1つ声に出して言う','軽い動的ストレッチで体を目覚めさせる','好きな音楽を聴いて気持ちを整える','消化の良い食事をとり試合3時間前までに済ませる','「今日うまくいく場面」を具体的にイメージする']},
+  {cat:'試合前',q:'打席に入る前のルーティンはどう作ればいいですか？',a:'打席前ルーティンは「動作の手順を固定する」ことで脳を集中モードに切り替えます。3〜5ステップで作るのが理想です。',p:['例：素振り2回→深呼吸1回→「打つ」と心の中で言う→構える','毎回まったく同じ順番・タイミングで行う（条件反射化）','練習から本番と同じルーティンで行うことが重要','短すぎず長すぎず15〜20秒が目安']},
+  {cat:'試合前',q:'試合前夜に眠れません。どうすれば良いですか？',a:'試合前の不眠は極めて一般的です。「眠れなくても横になるだけで回復できる」と知るだけで焦りが減ります。',p:['「眠ろう」ではなく「リラックスする」に目標を変える','腹式呼吸を繰り返し体をゆるめることだけに集中する','試合のポジティブイメージを静かに繰り返す','スマホは1時間前から見ない（ブルーライトが覚醒を促す）']},
+  {cat:'試合前',q:'遠征・公式戦など、いつもと違う環境で実力が出せません',a:'環境変化によるパフォーマンス低下は「ルーティンの崩れ」が原因のことが多いです。',p:['自分のルーティンを環境に関わらず忠実に再現する','「グラウンドが違うだけで、やることは同じ」と言葉にする','移動中から音楽・呼吸などのルーティンを始める','会場入り後すぐに守備位置・打席をイメージしておく']},
+  {cat:'試合前',q:'投手として先発登板前の過ごし方はどうすればいいですか？',a:'先発投手の試合前は「過集中」も「緩みすぎ」も禁物です。程よい活性化を維持します。',p:['登板2時間前：ブルペンで調整投球（球数は少なめに）','登板1時間前：ストレッチ・イメージトレーニング','登板30分前：今日の配球プランを静かに確認する','登板直前：深呼吸1回→マウンドへ（シンプルに）','「初回を丁寧に入る」だけを意識する']},
+  {cat:'試合前',q:'試合前に「負けたらどうしよう」という考えが止まりません',a:'ネガティブな予期不安は、「未来への注意」が過剰になっているサインです。「今」に引き戻す技術を身につけましょう。',p:['「もし〜だったら」という思考に気づいたら「今何ができる？」に変換する','ルーティンを始めることで脳の注意を「今の動作」に向ける','「準備してきた自分を信頼する」という言葉を繰り返す','深呼吸で副交感神経を優位にし思考のスピードを落とす']},
+  {cat:'試合前',q:'試合直前にコーチから指摘を受けると混乱します',a:'直前の技術指摘は混乱を招きやすいです。受け取り方のルールを自分で決めておくことが大切です。',p:['「ありがとうございます」と受け取り、一つだけ意識するものを選ぶ','直前は「技術の修正」より「プロセスへの集中」を優先する','「今日はこれだけをやる」という1点フォーカスに戻す','コーチへの事前相談で「直前の指摘は○○に絞ってほしい」と伝えるのも有効']},
+  // 集中
+  {cat:'集中',q:'試合中に余計なことを考えてしまいます。集中を保つには？',a:'「今・ここ」に意識を向けるのが集中の本質です。過去のミスや将来の結果ではなく、今の1球・1打席だけに注目します。',p:['キューワード（例：「見る」「回す」「押し込む」）を1つ決めて唱える','ミスをしたら「次」と声に出してリセットする','ベンチでは次の打席・次の守備だけをイメージする','グラブやバットを触るなど体の感覚に意識を戻す']},
+  {cat:'集中',q:'守備中に集中が途切れてしまいます（特に打球が来ないとき）',a:'守備中の集中維持は「予測と準備の繰り返し」がカギです。ボールが来なくても頭と体を動かし続けます。',p:['毎球「打球が来たらどう動く？」をシミュレーションする','投球ごとに姿勢をリセットし重心を少し前にかける','「次は自分に来る」という前提で準備し続ける','周りの声に耳を傾けチームの一部であることを意識する']},
+  {cat:'集中',q:'ピンチの場面（走者満塁など）で頭が真っ白になります',a:'ピンチで頭が真っ白になるのは「結果への不安」が原因です。プロセスにフォーカスを戻すことが解決策です。',p:['まず深呼吸を1回して酸素を脳に送る','キャッチャーのサイン・コースだけを見る','「今投げる1球に集中する」に言葉を変える','「自分にできることをやり切る」というシンプルな基準に戻る']},
+  {cat:'集中',q:'打席でボールが全然見えていない感じがします',a:'「ボールが見えない」感覚は、視線がボールではなく「当てよう」という意識に向いている場合が多いです。',p:['「バットを振る」ではなく「ボールをよく見る」だけを意識する','リリースポイントを早めに捉える練習をする','打席に入る前に3秒間ピッチャーの手だけを見る','力みがあると視野が狭まる——呼吸で脱力してから構える']},
+  {cat:'集中',q:'ベンチにいる間もずっと集中し続けるのはきついです',a:'試合中の集中は「ON/OFFの切り替え」が重要で、常に最大集中は逆効果です。',p:['自分の出番が近づいたらONに切り替えるタイミングを決める','ベンチでは積極的に声を出し応援に集中する','飲水・ストレッチなどで意図的にリセットする','「次の出番に備える」思考で待機する']},
+  {cat:'集中',q:'連戦で疲れてきたとき、集中力を保つ方法はありますか？',a:'疲労時の集中力低下は自然な現象です。「短く深く集中する」戦略が有効です。',p:['1球ごとに一度呼吸でリセットし次の1球だけに集中する','イニング間に短い黙想や呼吸を挟む','水分・糖分補給は集中力の維持に直結する','「今の1球だけ頑張る」に絞る']},
+  {cat:'集中',q:'キャッチャーとして試合全体を通じて集中力を維持するには？',a:'キャッチャーはフィールドのすべてを把握する必要があり、最も高い集中持続力が求められます。',p:['投球ごとに小さなルーティン（地面に触れるなど）でリセットする','「今の打者・今の状況」だけを考える','ピッチャーの状態を観察し配球を組み立てることに集中を向ける','イニング間に一度意図的に集中を解き次のイニングでONに戻す']},
+  {cat:'集中',q:'打者として特定のピッチャー（速球派・変化球派）に苦手意識があります',a:'苦手意識は「過去の失敗記憶」が強化された状態です。新しい成功記憶を上書きする作業が必要です。',p:['「苦手なタイプ」ではなく「このタイプにはこの対策」と戦略思考に変換する','練習でそのタイプを想定した打撃練習を意図的に増やす','過去に打ち取られた場面ではなく「うまく対処できた場面」をイメージする','1打席ごとに「今のこのピッチャー」だけを見る']},
+  // スランプ
+  {cat:'スランプ',q:'バッティングスランプが続いています。メンタルはどう保てばいいですか？',a:'スランプは技術の問題と同時にメンタルの問題でもあります。「結果を変えようとしすぎる」ことがさらにスランプを深めます。',p:['ヒットの数ではなく「いい当たりができたか」をチェックする','過去の好調時の映像・写真を見て感覚を思い出す','「今日のグッドスウィングを1つ見つける」という小さな目標に切り替える','技術的な修正は1点だけに絞る']},
+  {cat:'スランプ',q:'投手として制球が乱れ、四球が続くスランプから抜け出したいです',a:'制球スランプは「ストライクを取らなければ」という意識が強くなりすぎているケースが多いです。',p:['「ストライクを投げる」ではなく「キャッチャーのミットを見る」だけを意識する','練習では近い距離から正確に投げ直し成功体験を積み直す','「抜けた球は力んでいたサイン」と客観的に見る','四球後は必ず呼吸でリセットしてから次の動作に入る']},
+  {cat:'スランプ',q:'試合に出られない時期のモチベーション維持はどうすればいいですか？',a:'ベンチの時期こそ「確実に成長できる期間」です。心のもちかた次第で、この時期が最大の武器になります。',p:['「今は準備期間だ」という意味づけを自分で決める','レギュラーの選手を観察し良い点を分析して自分に取り込む','出場できたときのために準備を100%しておく','今日学んだことを1つ言語化する習慣を持つ']},
+  {cat:'スランプ',q:'スランプのとき、練習量を増やすべきですか？減らすべきですか？',a:'スランプ時の練習量は「考えながら量を減らす」が鉄則です。闇雲な練習増加はスランプを深めます。',p:['量より質——1スウィング・1球ずつ意識を持って行う','フォームのビデオを撮り好調時と客観的に比較する','信頼できるコーチや仲間に一点だけアドバイスをもらう','完全休養日を設けて脳と体をリフレッシュさせる']},
+  {cat:'スランプ',q:'スランプ中、コーチや仲間の言葉が気になりすぎてしまいます',a:'スランプ時は情報の受け取り方が過敏になります。取捨選択の基準を自分で決めることが大切です。',p:['アドバイスは「1人から1点だけ」を意識して受け取る','コーチの言葉は「批判」ではなく「情報提供」と受け取る','仲間の心配の言葉は「気にかけてくれている」と解釈する','自分で決めた「信頼できる基準」を持っておく']},
+  {cat:'スランプ',q:'スランプから抜け出したとき、また同じスランプに戻らないようにするには？',a:'スランプからの回復後に「何が回復のきっかけだったか」を記録しておくことが再発防止の最善策です。',p:['「何を変えたら戻れたか」を具体的に言語化して記録する','好調時のルーティン・感覚・意識を言葉で記録しておく','スランプのサイン（体の感覚・思考パターン）を早期に認識できるようにする','定期的にコーチと振り返り客観的な視点を保つ']},
+  {cat:'スランプ',q:'長いスランプで「自分には才能がない」と思い始めています',a:'スランプ中に「才能がない」と思うのは、脳が「一時的な状態」を「永続的な真実」と誤解しているサインです。',p:['「今はスランプ」であり「ずっとこうではない」と事実を確認する','過去に乗り越えたスランプを思い出し「あのときも戻れた」を根拠にする','「才能」より「継続と工夫」が成長を決めるという事実を信じる','信頼できる人（コーチ・先輩）に正直に話してみる']},
+  // プレッシャー
+  {cat:'プレッシャー',q:'大事な場面で身体が固まってしまいます（ガチガチになる）',a:'身体が固まるのは交感神経が過剰に働いている状態です。意図的に副交感神経を刺激することで緩められます。',p:['肩を大きく上げて一気に落とす（肩すくめリリース）を2〜3回','歯を噛みしめず唇を少し開けた状態を保つ','手首・足首をぶらぶらさせて末端から力を抜く','「力を入れる→抜く」を繰り返すPMR（漸進的筋弛緩法）を練習しておく']},
+  {cat:'プレッシャー',q:'エラーをしてしまった後、次のプレーにミスを引きずります',a:'エラー後にミスを引きずるのは「失敗への注意」が集中を奪うからです。素早いリセットの手順を身につけましょう。',p:['「リセットルーティン」を決める（例：グラブを叩く→深呼吸→「次」と言う）','ミスを分析するのはその日の練習後にする（試合中は禁止）','「1プレー1プレーはリセットされる」という考えを持つ','チームメートの声に耳を向けてポジティブな情報を受け取る']},
+  {cat:'プレッシャー',q:'観客や保護者の目が気になって普段通りのプレーができません',a:'「見られている意識」は注意を自分の内側ではなく外側に向けてしまいます。内側へフォーカスを戻す練習が必要です。',p:['試合前に「見てもらっている→自分のプレーを見せる場」と意味を変える','観客席ではなく「ボール・グラブ・バット」だけを見るよう意識する','練習から「ここが甲子園」とイメージしてプレーする習慣を持つ','プレーの質の判断基準を「自分の感覚」に置く']},
+  {cat:'プレッシャー',q:'9回・決勝など「絶対に負けられない」場面でパニックになります',a:'超プレッシャー下でのパニックは注意が「未来の結果」に向いているサインです。「今この瞬間」に引き戻す技術が必要です。',p:['足の裏がグラウンドに触れている感覚を意識する（グラウンディング）','「やることは練習と同じだ」とシンプルに言葉にする','ベンチのチームメートの顔を見て「仲間がいる」を感じる','深呼吸1回→ルーティン実行という手順を繰り返す']},
+  {cat:'プレッシャー',q:'代打・代走など突然の出場機会でうまく対応できません',a:'急な出番への対応は「事前に脳内シミュレーションをしているかどうか」で大きく変わります。',p:['ベンチにいる間も「自分が打席に立ったら」を常にイメージしておく','代打コールが来たら3秒で深呼吸→キューワードを唱える','ウォームアップをベンチでも継続する（足踏み・素振りなど）','「準備していた」という事実が自信の根拠になる']},
+  {cat:'プレッシャー',q:'ピッチャーとして「四球だけは出したくない」という気持ちが強すぎます',a:'「〜だけはしたくない」という思考は、まさにその行動を引き起こしやすくします（心理的リアクタンス）。',p:['「四球を出さない」→「ミットを見て投げる」に思考を変換する','「投げきる」だけを目標にする','四球が続いてもテンポを崩さずルーティンを実行する','「四球1つで試合は終わらない」という事実を心に置く']},
+  {cat:'プレッシャー',q:'大会が近づくにつれて練習への不安が強くなります',a:'大会前の不安増加は自然な反応です。不安を「情報」として活用することで、パフォーマンスに変換できます。',p:['不安の正体を書き出す（「何が心配か」を言語化する）','書き出したことに対して「自分にできる対策」を1つ考える','「不安＝この試合を大切に思っている証拠」と意味を変える','大会直前は技術的な変更を行わず今の自分を信頼する']},
+  {cat:'プレッシャー',q:'チームのエースとして周囲の期待がプレッシャーになっています',a:'「エースとしての責任感」はモチベーションになりますが、「期待に応えなければ」は逆効果です。',p:['「周囲の期待」より「自分がやること」に意識を向ける','「エース」というラベルを外して「今日の自分」として打席・マウンドに立つ','失敗しても次で取り返せるという長期的視点を持つ','信頼できるコーチや仲間に率直に話してプレッシャーを言語化する']},
+  // 自信
+  {cat:'自信',q:'自信がなくて、常に「失敗したら」と思ってしまいます',a:'「失敗の恐怖」は自信不足からではなく「成功体験の記憶が弱い」ことから来ています。記憶の書き換えが有効です。',p:['「今まで自分がうまくできた場面」を3つ書き出す','毎日の練習後に「今日よかったこと1つ」を言語化する習慣をつける','「失敗しても自分の価値は変わらない」という信念を言葉にする','技術的な準備を徹底することが最大の自信の源になる']},
+  {cat:'自信',q:'上手い選手を見ると「自分には無理だ」と思ってしまいます',a:'他者との比較は自信を奪います。比較の矛先を「過去の自分」に向け直すことが鍵です。',p:['「あの選手よりうまくなる」ではなく「1ヶ月前の自分よりうまくなる」を目標にする','上手い選手の「良い部分だけ」を観察して盗む（嫉妬ではなく分析）','自分の成長ノートを作り小さな変化を記録する','「あの人は未来の自分の姿」とポジティブに意味を変える']},
+  {cat:'自信',q:'セルフトークのやり方を教えてください',a:'セルフトークはスポーツ心理学で最も実証されたメンタルスキルの一つです。正しいやり方で劇的に効果が出ます。',p:['肯定的・現在形・短い言葉で作る（例：「俺は打てる」「腕を振る」）','否定形はNG（「ビビるな」→「落ち着け」に変換）','場面ごとに3つ程度のキーワードを事前に用意しておく','練習で繰り返し使って条件反射化させることが重要']},
+  {cat:'自信',q:'試合に勝ったり、良いプレーができた後も自信が続きません',a:'「成功体験の定着」が弱いと自信は蓄積されません。成功を「記憶に焼き付ける」作業が必要です。',p:['試合後すぐに「今日の最高のプレー」を紙に書く','その瞬間の気持ち・体の感覚を細かく言葉にして記録する','試合前に「過去の成功体験」を読み返す習慣をつける','成功を「たまたま」ではなく「準備の結果」として意味づける']},
+  {cat:'自信',q:'キャプテンとして仲間の前で自信なさそうに見られてしまいます',a:'「自信があるように行動する」ことが、実際に自信を生みます（行動先行型）。',p:['声のトーン・姿勢・歩き方を意図的に変える（堂々と見える行動をとる）','ミスをしても毅然とした態度を保つ','「仲間を信頼している」という言葉を積極的に使う','自分の失敗を認め謝ることができるキャプテンは信頼される']},
+  {cat:'自信',q:'過去の大きな失敗（サヨナラエラーなど）が頭から離れません',a:'トラウマ的な記憶は適切に処理しないと試合中に自動的に再生されます。段階的な「記憶の書き換え」が必要です。',p:['その失敗について「何を学んだか」を具体的に言語化する','「あの失敗があったから今がある」という意味を自分で作る','試合中にその記憶が出てきたら「それは過去、今は今」と言葉で断つ','必要であれば信頼できる人に話す（言語化で解放）']},
+  {cat:'自信',q:'自分のプレーに自信が持てないまま試合に出るのがつらいです',a:'「自信がないまま出る」状況は選手全員が経験します。自信は「行動の後に来るもの」と捉え直しましょう。',p:['「準備してきた分だけ自信がある」と認識を変える','試合に出ることで得られる「実戦経験」そのものが自信の材料になる','「完璧にやれる自信」ではなく「全力を出す準備はできた」に基準を変える','一つ良いプレーができたら「またできる」という根拠にする']},
+  {cat:'自信',q:'練習では自信があるのに試合になると別人のようになります',a:'練習と試合のギャップは「評価への意識の違い」から生まれます。「見られている・評価される」という意識が加わることで思考パターンが変わります。',p:['練習から「ここが試合だ」と仮定して行う（プレッシャー練習）','試合でも「練習と同じ動作・同じ言葉」を再現する','「うまくやろう」より「いつも通りやる」を優先する','試合のビデオを見て「練習との違い」を客観的に分析する']},
+  // チーム
+  {cat:'チーム',q:'チームの雰囲気が悪い時、選手はどう対処すべきですか？',a:'チームの雰囲気は個人の行動の積み重ねで作られます。「自分が変えられること」だけに集中することが重要です。',p:['まず自分が声を出す・笑顔でいる・全力プレーをするを続ける','他の選手の批判をしない、ミスを責めない雰囲気を自分から作る','チームの良い点を言語化して仲間に伝える','キャプテン・コーチへの相談も選択肢の一つ']},
+  {cat:'チーム',q:'レギュラーと控えの間の溝や不満はどう解消しますか？',a:'レギュラーと控えの溝は多くのチームで起きる自然な心理現象です。意図的なコミュニケーションで解消できます。',p:['レギュラーは控えの貢献（練習の質・応援・分析）に感謝を言葉にする','控えは「レギュラーに勝つ」ではなく「チームを強くする」を目標にする','練習後に短時間でもポジション混合で話す場を設ける','コーチが各選手の役割を明確に言語化して伝えることが最も効果的']},
+  {cat:'チーム',q:'試合中に仲間のミスが気になってイライラしてしまいます',a:'仲間のミスへのイライラは「自分のパフォーマンス低下」に直結します。切り離す技術が必要です。',p:['「仲間のミスは自分がカバーすればいい」という意識に変換する','イライラを感じたら深呼吸1回でリセットする','試合中の感情表現はグラウンドを離れてから行う','「あのミスがあったから次頑張れる」と仲間に声をかける']},
+  {cat:'チーム',q:'試合で負けた後のチームの立て直しはどうすればいいですか？',a:'敗戦後の立て直しは「感情の処理」と「前向きな切り替え」の両方が必要です。',p:['まず選手が悔しさや悲しさを出せる時間を確保する','「何が悪かったか」の分析は冷静になってから行う','「次に何ができるか」にフォーカスを移すタイミングを意図的に作る','コーチが「また一緒に前へ進もう」という言葉でチームを包む']},
+  {cat:'チーム',q:'チームワークを高めるためにできることはありますか？',a:'チームワークは「共通の目標」と「互いへの信頼」の2つで高まります。',p:['チーム全員で「今シーズンの目標」を言語化し共有する','練習後の振り返りを短時間でも全員で行う習慣をつける','お互いの「強み」を言葉で伝え合うセッションを設ける','コーチが公平に選手に接することがチームの信頼基盤になる']},
+  {cat:'チーム',q:'新入生が怖がってのびのびプレーできていません',a:'新入生が委縮するのは「失敗したらどうされるか」への恐怖が原因です。環境の安全性を上げることが解決策です。',p:['先輩から積極的に声をかけ「名前を呼ぶ」「笑顔で話す」を実践する','新入生のミスを責めない文化を上級生が率先して作る','「失敗してもいいんだぞ」と言葉で直接伝える','最初の成功体験を意図的に作り「できた」を積み重ねさせる']},
+  {cat:'チーム',q:'キャプテンとしてチームをまとめるのに限界を感じています',a:'キャプテンが「一人で全員をまとめよう」とすることがすでに限界の原因です。役割の分散が解決策です。',p:['副キャプテンや学年リーダーに役割を明確に任せる','「チームをまとめる」のではなく「自分が全力でやる背中を見せる」に考えを変える','コーチに率直に現状を報告し一緒に解決策を考える','自分の限界を認めることはリーダーとしての弱さではなく強さ']},
+  // コーチ向け
+  {cat:'コーチ',q:'選手のやる気を引き出すにはどう声をかければいいですか？',a:'やる気を引き出す声かけは「結果」ではなく「努力・成長・プロセス」を称えることが基本です（成長マインドセット）。',p:['「うまい」より「よく練習していたな」「あの部分が良くなった」を使う','ミス後は「何が起きた？どうすれば？」と本人に考えさせる','「○○はできている、次は△△を加えよう」という積み上げ型','選手個別に「何で野球をやっているか」を定期的に話し合う']},
+  {cat:'コーチ',q:'大事な試合前にチーム全体のメンタルを整えるにはどうすればいいですか？',a:'試合前のチームメンタルは「安心感・一体感・集中の切り替え」の3つで整えます。',p:['試合2時間前：チーム目標を全員で声に出して確認する','試合1時間前：個人ルーティン時間（静かに集中できる環境を作る）','試合直前：「自分たちのやることをやるだけ」という言葉でシンプルにする','過去の勝利体験・成長を振り返り「できる」という自信を言語化する']},
+  {cat:'コーチ',q:'メンタルが弱い選手への指導はどうすればいいですか？',a:'「メンタルが弱い」は能力ではなく、スキルの問題です。技術と同じように練習で身につけられると伝えることが大切です。',p:['まず選手の話を聞くことから始める（分析の前に共感）','小さな成功体験を意図的に作り「できた」を積み重ねる','失敗を恐れすぎないよう「失敗してもいい環境」を練習で作る','ルーティン・呼吸法を習慣化させるサポートをする']},
+  {cat:'コーチ',q:'選手が「怒られるのが怖くて思い切ったプレーができない」と言います',a:'怒られることへの恐怖は「萎縮」を生み、消極的なプレーにつながります。心理的安全性の確保が先決です。',p:['「失敗してもいい。全力でやったミスは責めない」と明言して行動で示す','思い切ったプレーのミスと準備不足のミスを区別して声かけを変える','選手が自分で判断できる場面を練習で意図的に増やす','コーチ自身も失敗を認め開示することで選手との心理的距離が縮まる']},
+  {cat:'コーチ',q:'選手のメンタル状態を日々どうやって把握すればいいですか？',a:'選手のメンタル状態は言葉に出ないことが多いです。観察・対話・環境作りの3つのアプローチが有効です。',p:['毎日「体・気持ち・やる気」を5段階で自己評価させる','練習前後の「表情・姿勢・声量」を意識して観察する','週1回は個別に短い会話の場を設ける（5分でいい）','「相談してもいい」という空気を普段から作っておく']},
+  {cat:'コーチ',q:'選手が燃え尽き症候群（バーンアウト）になりそうです',a:'バーンアウトは「過剰なトレーニング量」「楽しさの喪失」「自律性の欠如」が重なったときに起きます。',p:['意欲の急激な低下・慢性疲労・練習への消極性がサイン','まず「話を聞く」ことから始め解決策を押しつけない','練習量・内容を一時的に減らすことも正しい判断','「野球を楽しむ」体験を意図的に再設定する']},
+  {cat:'コーチ',q:'試合でミスした選手にどんな言葉をかければいいですか？',a:'ミス直後の声かけは選手の感情状態を大きく左右します。タイミングと内容の両方が大切です。',p:['直後は「大丈夫」「次切り替えよう」などシンプルな言葉で十分','詳しいフィードバックはプレーが終わってから落ち着いて行う','「なぜミスした」より「次はどうする」に焦点を当てる','選手自身に「何があったと思う？」と問いかけて考えさせる']},
+  {cat:'コーチ',q:'選手との信頼関係を築くにはどうすればいいですか？',a:'信頼関係の根本は「この人は自分の味方だ」という安心感です。日常のコミュニケーションの積み重ねで作られます。',p:['名前を呼んで話す（名前を呼ばれると人は特別感を感じる）','選手の話を最後まで聞く（途中で遮らない）','約束したことを必ず守る（小さな約束を大切にする）','選手の成長を一緒に喜ぶ（結果だけでなくプロセスを称える）']},
+  {cat:'コーチ',q:'選手が練習に来るのを嫌がるようになりました',a:'練習への回避行動は、バーンアウト・人間関係の問題・目標喪失のいずれかのサインである可能性があります。',p:['まず責めずに「最近どう？」と聞き、話を引き出す','「なぜ野球をしているか」を一緒に掘り下げる','練習内容が単調・過負荷になっていないか見直す','必要であれば保護者や専門家（スクールカウンセラーなど）と連携する']},
+  {cat:'コーチ',q:'選手に自分で考えさせる指導をするにはどうすればいいですか？',a:'「自分で考える力」は教えるものではなく、「考えさせる場」を作ることで育まれます。',p:['答えを教える前に「どう思う？」「次はどうする？」と問いかける','選手自身が決定する機会（戦略・配球・守備位置など）を意図的に増やす','失敗しても「自分で決めた結果」は成長の糧になると伝える','コーチが全部決めるのをやめると選手は自然に考え始める']},
+  // メンタル習慣
+  {cat:'メンタル習慣',q:'メンタルトレーニングを毎日続けるにはどうすればいいですか？',a:'メンタルトレーニングも技術練習と同様、「習慣化」がなければ定着しません。小さく始めることがカギです。',p:['1日5分から始める（完璧を目指さない）','既存の習慣に「くっつける」（例：朝食後に呼吸法）','記録をつけてやったことを可視化する','チームメートと一緒に取り組むと継続率が上がる']},
+  {cat:'メンタル習慣',q:'セルフコントロール（感情のコントロール）を鍛えるには？',a:'感情のコントロールは「感情を消す」ことではなく「感情に振り回されない」スキルです。訓練で必ず向上します。',p:['感情が高ぶったら「今自分は○○を感じている」と言語化する（ラベリング）','感情の引き金（トリガー）を知り予め対策を考えておく','深呼吸・体の感覚への注意転換を条件反射レベルまで練習する','感情表現の場（仲間との会話など）を別に確保する']},
+  {cat:'メンタル習慣',q:'野球を「楽しむ」メンタルを取り戻すにはどうすればいいですか？',a:'「楽しめなくなった」のは結果へのプレッシャーが「楽しさ」を上書きしてしまっているケースが多いです。',p:['「野球が好きだった頃」を思い出す具体的な場面を書き出す','1週間に1回、評価なしで「好きなプレー」だけをする時間を作る','チームメートとふざけて遊ぶ軽い練習の場も大切','「楽しむことがパフォーマンスを上げる」という科学的事実を知る']},
+  {cat:'メンタル習慣',q:'試合の失敗を引きずらないために、普段からできることはありますか？',a:'失敗からの回復力（レジリエンス）は日常習慣で鍛えられます。',p:['練習で意図的に難しい場面を作り「乗り越える」体験を積む','毎日「今日の失敗から学んだこと」を1つ言語化する','「失敗は成長のデータ」という考えを繰り返し口に出す','成功体験も同様に記録し「自分はできる」という証拠を蓄積する']},
+  {cat:'メンタル習慣',q:'マインドフルネスは野球に役立ちますか？',a:'マインドフルネスはNBAやMLBなどプロスポーツでも取り入れられており、集中力・プレッシャー耐性・感情調整に科学的な効果が確認されています。',p:['基本：今この瞬間の「体の感覚」に注意を向ける練習','グラウンドで足の裏の感触・グラブの重さを意識する','1日5分、静かに座って呼吸だけに注意を向ける練習を継続する','「うまくやろう」ではなく「今を感じる」という姿勢がカギ']},
+  {cat:'メンタル習慣',q:'目標設定のコツを教えてください',a:'効果的な目標設定はスポーツ心理学の中でも最も研究されたテーマの一つです。SMARTの法則が基本です。',p:['Specific（具体的）：「うまくなる」→「四球を1試合2個以内にする」','Measurable（測定可能）：数字で確認できる目標にする','Achievable（達成可能）：頑張れば届くレベルに設定する','Time-bound（期限あり）：「いつまでに」を必ず決める','結果目標とプロセス目標の両方を設定する']},
+  {cat:'メンタル習慣',q:'ルーティンが崩れたときにどうリカバリーすればいいですか？',a:'ルーティンが崩れることは必ずあります。「崩れたあとの対処法」もルーティンの一部として設計しておくことが重要です。',p:['「ルーティンが崩れた→もうダメだ」という連鎖を止める','崩れたことに気づいたら「今ここから再開する」と宣言する','完璧主義を手放し「80%できたら十分」という基準を持つ','崩れやすい状況（遅刻・天候変化など）を事前に把握し対策を準備しておく']},
+  {cat:'メンタル習慣',q:'睡眠がメンタルに与える影響を教えてください',a:'睡眠はメンタルパフォーマンスに最も大きな影響を与える要因の一つです。',p:['睡眠不足は感情コントロール力・集中力・意思決定力を著しく低下させる','就寝前1時間のスマホ使用はメラトニン分泌を妨げ入眠を遅らせる','22時〜2時の間は成長ホルモンの分泌ピーク（精神回復に重要）','7〜9時間の睡眠が最もパフォーマンスと回復を最適化する','昼寝（20分以内）は午後の集中力を大幅に改善する']},
+  {cat:'メンタル習慣',q:'体調管理はメンタルにどう影響しますか？',a:'心と体は切り離せません。身体的なコンディションがメンタルの土台を作っています。',p:['水分不足はわずか2%でも集中力・気分・認知機能を低下させる','食事の血糖値変動が感情の安定性に直接影響する（高GI食品は避ける）','運動はセロトニン・ドーパミンを増加させ自然のメンタル強化剤になる','疲労が蓄積するとネガティブ思考が増加しやすくなる（これは生理的反応）','体調管理を「義務」ではなく「メンタルの基盤作り」として意識する']},
+  // イメージ
+  {cat:'イメージ',q:'イメージトレーニングのやり方を教えてください',a:'イメージトレーニングは実際の練習と同じ神経回路を活性化させます。やり方が重要で、漠然と想像するだけでは効果が薄いです。',p:['静かな場所でリラックスした状態で行う','五感を使う——視覚だけでなく音・感触・感情も一緒にイメージする','失敗ではなく「うまくいく場面」を鮮明に繰り返す','1セッション5〜10分、毎日続けることで効果が出る','試合前夜または朝に行うと特に効果的']},
+  {cat:'イメージ',q:'イメージトレーニングをしても、試合になると全然違います。なぜですか？',a:'イメージと現実のズレは「イメージの解像度が低い」か「感情の再現が不十分」なことが原因です。',p:['観客の声・グラウンドのにおい・緊張感もイメージに含める','「うまくいく場面」だけでなく「ピンチを乗り越える場面」もイメージする','最初は録画映像を見ながら行い徐々に映像なしに移行する','毎回同じ手順で行うことでイメージの質が上がる']},
+  {cat:'イメージ',q:'ミスする場面を繰り返しイメージしてしまいます。止める方法は？',a:'ネガティブなイメージの自動再生は「思考の反すう」と呼ばれる状態です。意図的な置き換えが有効です。',p:['ネガティブイメージが来たら「ストップ」と心の中で言う','すぐに「うまくいった場面」のイメージに切り替える（置き換え）','体の感覚（足の裏・手のひら）に注意を移してイメージから抜け出す','繰り返し行うことで「ポジティブイメージ→自動再生」に逆転できる']},
+  {cat:'イメージ',q:'試合前のイメージトレーニングは何をイメージすればいいですか？',a:'試合前イメージの黄金パターンは「プロセス→成功→感情」の順番で行います。',p:['① 今日のルーティンをイメージ通り実行している場面','② 自分の役割を完璧に果たしている場面','③ チームが勝利し仲間と喜んでいる場面','④ ピンチや困難な場面を乗り越えている場面']},
+  {cat:'イメージ',q:'内部イメージと外部イメージの違いは何ですか？',a:'内部イメージ（一人称視点）と外部イメージ（三人称・観客視点）は異なる神経回路を使います。',p:['内部イメージ：自分の目から見る視点。体の感覚・力の入れ方を練習するのに効果的','外部イメージ：外から自分を見る視点。フォームや動作全体の確認に効果的','初心者は外部イメージから始めると取り組みやすい','上達したら内部イメージを中心にすると実戦転用しやすくなる']},
+  {cat:'イメージ',q:'チームでイメージトレーニングを取り入れるにはどうすればいいですか？',a:'チームでのイメージトレーニングは「集団効力感（チームとしての自信）」を高める効果があります。',p:['練習前5分、全員で目を閉じて「今日うまくいくプレー」をイメージする時間を設ける','試合前のミーティングで「チームの勝利場面」を言語化して共有する','個人イメージ練習の時間を練習スケジュールに組み込む','コーチが率先してイメージの重要性を言葉で伝え続ける']},
+  {cat:'イメージ',q:'打者としてホームランをイメージし続けることは有効ですか？',a:'イメージトレーニングの効果は「実現可能なレベル」のイメージが最も高いことが研究で示されています。',p:['「ホームラン」より「自分の最高のスウィング」をイメージする方が効果的','プロセスのイメージ（スウィングの感覚・ボールの見え方）が実際の動作に転用しやすい','過去の「最高の打席」を再現するイメージが自信の回路を活性化する','強いイメージはモチベーション向上に効果があるが技術定着には具体的な動作イメージが必要']},
+];
+
+let currentFilter='all';
+function filterQA(btn,cat){
+  document.querySelectorAll('#page-qa .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');currentFilter=cat;renderQA();
+}
+function renderQA(){
+  const kw=(document.getElementById('qa-search')?.value||'').trim();
+  const list=document.getElementById('qa-list');
+  const countEl=document.getElementById('qa-count');
+  if(!list)return;
+  const filtered=QA.filter(item=>{
+    const mc=currentFilter==='all'||item.cat===currentFilter;
+    const mk=!kw||item.q.includes(kw)||item.a.includes(kw)||item.p.some(x=>x.includes(kw));
+    return mc&&mk;
+  });
+  if(countEl) countEl.textContent=`${filtered.length}件`;
+  if(!filtered.length){list.innerHTML='<div style="color:var(--text-dim);text-align:center;padding:30px">該当するQ&Aが見つかりませんでした</div>';return;}
+  list.innerHTML=filtered.map((item,i)=>`<div class="qa-item" id="qai-${i}"><div class="qa-q" onclick="toggleQA('qai-${i}')"><span class="qa-q-text">Q. ${item.q}</span><span class="qa-arrow">▼</span></div><div class="qa-a"><span class="qa-tag">${item.cat}</span><br>${item.a}<div class="qa-point"><b>📌 実践ポイント</b><br>${item.p.map(x=>`• ${x}`).join('<br>')}</div></div></div>`).join('');
+}
+function toggleQA(id){document.getElementById(id)?.classList.toggle('open');}
+renderQA();
+
+function showAlert(id,msg,type){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;
+  setTimeout(()=>{el.innerHTML='';},3000);
+}
+
+// ===== 日替わり名言 =====
+const DAILY_QUOTES=[
+  {text:'ピンチのときこそ、自分の本当の力が出る。',author:'松井秀喜'},
+  {text:'努力は必ず報われる。もし報われない努力があるならば、それはまだ努力と呼べない。',author:'王貞治'},
+  {text:'失敗したと気づいたとき、すでに次の扉が開いている。',author:'野村克也'},
+  {text:'一球一球に全力を注ぐ。それだけを考えてプレーしてきた。',author:'鈴木誠也'},
+  {text:'どんな状況でも、自分を信じることをやめなかった。',author:'大谷翔平'},
+  {text:'準備が自信になる。自信がパフォーマンスになる。',author:'イチロー'},
+  {text:'今日の自分に負けない。それだけを考えてグラウンドに立つ。',author:'田中将大'},
+  {text:'プレッシャーは特権だ。重要な試合でしか感じられないのだから。',author:'ビリー・ジーン・キング'},
+  {text:'チャンピオンはリングで作られるのではなく、練習の中で作られる。',author:'ムハマド・アリ'},
+  {text:'私は9000本以上のシュートを外してきた。それが今の私を作った。',author:'マイケル・ジョーダン'},
+  {text:'どんな結果も受け入れる。後悔のないプレーをするために準備してきたから。',author:'松坂大輔'},
+  {text:'スランプは成長の前触れだ。諦めなければ必ず越えられる。',author:'衣笠祥雄'},
+  {text:'勝者と敗者の差は、諦めるかどうかだけだ。',author:'ベーブ・ルース'},
+  {text:'自分を疑うな。疑う時間があるなら、準備に使え。',author:'デレク・ジーター'},
+  {text:'仲間を信頼することが、最大の力になる。',author:'長嶋茂雄'},
+  {text:'試合は準備の場所ではない。準備は練習の場所だ。',author:'イチロー'},
+  {text:'1球への集中。それがすべての始まりだ。',author:'山本由伸'},
+  {text:'恐れるな。挑戦を楽しめ。それがアスリートの本質だ。',author:'大坂なおみ'},
+  {text:'諦めないこと。これが唯一の才能だ。',author:'野村克也'},
+  {text:'心が折れそうなとき、チームメートの存在が自分を立たせてくれた。',author:'栗山英樹'},
+  {text:'失敗は恥ずかしいことではない。挑戦しなかったことが恥ずかしい。',author:'長谷川穂積'},
+  {text:'今この瞬間に集中する。過去も未来も今は関係ない。',author:'鈴木一朗'},
+  {text:'プロとアマの差は技術ではなく、逆境に立ったときのメンタルだ。',author:'王貞治'},
+  {text:'自分が積み上げてきたものを信じる力が、本番で発揮される。',author:'田中将大'},
+  {text:'どんな名選手も、一人では何もできない。',author:'星野仙一'},
+  {text:'平常心とは、プレッシャーの中でも普段通りでいる技術だ。',author:'イチロー'},
+  {text:'負けた日こそ、一番多くのことを学べる日だ。',author:'落合博満'},
+  {text:'自分の限界は、自分が決めるな。',author:'大谷翔平'},
+  {text:'勝つことよりも、諦めないことの方が難しい。',author:'松井秀喜'},
+  {text:'ルーティンは心の錨。どんな嵐でもそこに戻れる。',author:'スポーツ心理学の格言'},
+];
+(function initDailyQuote(){
+  const idx=Math.floor((Date.now()/86400000))%DAILY_QUOTES.length;
+  window._quoteIdx=idx;
+  const q=DAILY_QUOTES[idx];
+  document.getElementById('daily-quote-text').textContent=`「${q.text}」`;
+  document.getElementById('daily-quote-author').textContent=`— ${q.author}`;
+})();
+function nextQuote(){
+  window._quoteIdx=(window._quoteIdx+1)%DAILY_QUOTES.length;
+  const q=DAILY_QUOTES[window._quoteIdx];
+  const t=document.getElementById('daily-quote-text');
+  const a=document.getElementById('daily-quote-author');
+  t.style.opacity='0'; a.style.opacity='0';
+  setTimeout(()=>{
+    t.textContent=`「${q.text}」`; a.textContent=`— ${q.author}`;
+    t.style.transition='opacity 0.4s'; a.style.transition='opacity 0.4s';
+    t.style.opacity='1'; a.style.opacity='1';
+  },200);
+}
+
+// ===== エピソード・名言データ =====
+const EPISODES=[
+  {
+    name:'イチロー', role:'MLB・NPB 外野手', avatar:'⚾', color:'#00d4aa', tags:['集中','ルーティン','努力'],
+    quote:'僕にとってルーティンとは、試合に備えて最高の状態を作り出すためのプロセスです。気分でやるものではない。',
+    story:'イチローは試合前に必ず同じ順序でストレッチし、同じタイミングで同じ食事をとり、同じ動作でウォームアップをした。10年以上、ほぼ毎日同じルーティンを繰り返した。あるインタビューで「なぜそこまで徹底するのか」と聞かれた彼は、「準備が整っているという感覚が、プレッシャーの中でも自分を落ち着かせてくれる」と答えた。',
+    lesson:'<b>学び：</b>ルーティンは「気分で続けるもの」ではなく「意志で繰り返すもの」。徹底することで初めて本番のお守りになる。'
+  },
+  {
+    name:'大谷翔平', role:'MLB 投手・指名打者', avatar:'🌟', color:'#ffd700', tags:['努力','自信','集中'],
+    quote:'目標を達成するためには、高い目標を持ち、そこに向かって日々の行動を積み上げることが大切だと思います。',
+    story:'大谷は高校1年生のとき「ドラフト1位指名・160km/h投球・8球団競合」などの具体的な目標を曼荼羅チャートに書き込んだ。そのシートの中には「運」を高めるための行動として「ゴミを拾う」「道具を大切にする」「あいさつ」なども含まれていた。彼にとってメンタルとは「見えないところでの行動」の積み重ねだった。',
+    lesson:'<b>学び：</b>目標は「書く」だけでなく、そこに向かう日々の行動を具体的に決めることで初めて力を持つ。'
+  },
+  {
+    name:'松井秀喜', role:'NPB・MLB 外野手', avatar:'🏆', color:'#ff9070', tags:['逆境','失敗','自信'],
+    quote:'5打席連続敬遠されたとき、悔しさより清々しさを感じた。それだけ警戒されているということだから。',
+    story:'1992年の甲子園。明徳義塾は松井に対して5打席すべて敬遠策をとった。観客からは大ブーイング。松井は怒りを見せることなく、静かにバットを置いてベースを歩いた。後に彼は「あのとき怒っていたら自分が小さく見えた。だから冷静でいることを選んだ」と語った。あの場面が彼のメンタルの原点になったと言われる。',
+    lesson:'<b>学び：</b>どう反応するかは自分が選べる。感情を抑えることではなく、反応を選ぶことがメンタルの強さ。'
+  },
+  {
+    name:'野村克也', role:'NPB 捕手・監督', avatar:'🧠', color:'#c864ff', tags:['失敗','チーム','努力'],
+    quote:'勝ちに不思議の勝ちあり、負けに不思議の負けなし。',
+    story:'野村は現役時代、貧しい家庭出身でテスト生として入団した。華やかさはなかったが、誰よりも相手投手・打者を研究し、データと観察を武器にして3000本安打を達成。監督としても「ID野球（Important Data）」を提唱し、「考える野球」でヤクルトを4度の日本一に導いた。彼の言葉「負けに不思議の負けなし」は、失敗には必ず原因があることを選手に叩き込むための言葉だった。',
+    lesson:'<b>学び：</b>失敗を「運が悪かった」で終わらせない。原因を分析する思考が次の成功を生む。'
+  },
+  {
+    name:'マイケル・ジョーダン', role:'NBA バスケットボール', avatar:'🏀', color:'#ff4444', tags:['失敗','自信','逆境'],
+    quote:'私は何千回もシュートを外し、300試合近く負け、チームを救えなかった。だから私は成功した。',
+    story:'ジョーダンは高校時代、バーシティチームの選考から外された。その夜、家に帰って泣いたと語っている。しかし翌日から彼は人より早く練習場に来て、人より遅く帰るようになった。「あの挫折がなければ今の自分はいない」と後に語った彼は、NBA6度制覇・MVP5回を達成。「失敗を失敗のままにしない」姿勢がすべての出発点だった。',
+    lesson:'<b>学び：</b>挫折は終わりではなく始まり。その体験をどう使うかが、その後の人生を決める。'
+  },
+  {
+    name:'長嶋茂雄', role:'NPB 内野手・監督', avatar:'⚡', color:'#ffd700', tags:['自信','チーム','集中'],
+    quote:'野球はメンタルが8割。技術はその土台に過ぎない。',
+    story:'長嶋は天才と呼ばれたが、その裏には人一倍の感覚への信頼があった。「ボールを見るな、感じろ」という独特の指導法は選手を混乱させることもあったが、彼が伝えようとしていたのは「考えすぎるな、体が覚えていることを信じろ」というメッセージだった。2000年のシドニー五輪では監督として「プレッシャーを楽しめ。一度きりの舞台だ」と選手に声をかけた。',
+    lesson:'<b>学び：</b>技術は体に刻み込む。本番は「思い出す」のではなく「感じる」ために練習する。'
+  },
+  {
+    name:'王貞治', role:'NPB 内野手・監督', avatar:'👑', color:'#00d4aa', tags:['努力','集中','ルーティン'],
+    quote:'努力は必ず報われる。もし報われない努力があるならば、それはまだ努力と呼べない。',
+    story:'王は一本足打法を完成させるまでに、コーチの荒川博と共に何万回という素振りを繰り返した。天井から吊るされた白い布切れを切ることを目標に、毎日同じ時間・同じ場所・同じ動作で練習した。その徹底が868本のホームランを生んだ。「努力に近道はない」という信念は、彼が自分自身に言い聞かせてきた言葉でもあった。',
+    lesson:'<b>学び：</b>反復は退屈に見えて、実は最も強力なメンタルトレーニング。同じことを続ける意志が才能を超える。'
+  },
+  {
+    name:'田中将大', role:'NPB・MLB 投手', avatar:'🎯', color:'#ff9070', tags:['逆境','集中','自信'],
+    quote:'ピンチのとき、焦りを感じたら深呼吸を一回する。それだけで変わる。',
+    story:'2013年、楽天で24連勝という前人未到の記録を樹立した田中は、大事な場面でも表情一つ変えないことで知られた。あるインタビューで「あれほどのプレッシャーをどう乗り越えたか」と問われた彼は「プレッシャーは感じた。でも、プレッシャーを感じていい。それは自分が大事にしている証拠だから」と答えた。感情を「認める」ことで、逆に安定を保っていた。',
+    lesson:'<b>学び：</b>「プレッシャーを感じてはいけない」ではなく「感じていい」と認めることで、むしろ安定する。'
+  },
+  {
+    name:'大坂なおみ', role:'WTA テニス', avatar:'🎾', color:'#50c878', tags:['逆境','自信','失敗'],
+    quote:'メンタルヘルスを守ることは弱さではない。それはパフォーマンスのために必要なことだ。',
+    story:'2021年、大坂なおみは全仏オープンの記者会見を拒否し、その後大会を棄権した。「メンタルヘルスを守るため」というその決断は世界中で議論を呼んだ。しかし彼女の発言は多くのアスリートに「自分のメンタルについて語っていい」という安心感を与えた。後に彼女は「あのとき黙っていたら、内側から壊れていた」と語った。',
+    lesson:'<b>学び：</b>限界を認めることは弱さではない。早めにSOSを出せることが、長く戦い続けるための知恵。'
+  },
+  {
+    name:'イチロー', role:'MLB・NPB 外野手', avatar:'⚾', color:'#00d4aa', tags:['集中','逆境'],
+    quote:'小さなことを積み重ねることが、とんでもないところへ行くただひとつの道だと思っています。',
+    story:'2004年、イチローはMLBシーズン最多安打記録262本を達成した。しかしシーズン途中、打率が一時的に大きく落ちた時期があった。スランプかと騒がれたが、彼は変わらぬルーティンで毎日グラウンドに立ち続けた。「1本1本のヒットを積み重ねるだけ」と語った彼の言葉通り、後半戦で驚異的なペースで打ち続けた。',
+    lesson:'<b>学び：</b>記録は1日で達成するものではない。今日の1本に集中し続けた結果が、気づけば偉大な数字になっている。'
+  },
+  {
+    name:'星野仙一', role:'NPB 投手・監督', avatar:'🔥', color:'#ff6b35', tags:['チーム','逆境','努力'],
+    quote:'選手が100%の力を出せる環境を作るのが監督の仕事だ。',
+    story:'2003年の阪神タイガース。18年ぶりのリーグ優勝を果たした星野監督は、就任当初から「チームを変える」と宣言し、古い慣習を打ち破った。選手一人ひとりの話を聞き、信頼関係を構築。「俺がついている」という安心感が選手のメンタルを解放した。優勝後、選手たちは口をそろえて「星野さんがいたから思い切ってプレーできた」と語った。',
+    lesson:'<b>学び：</b>選手のパフォーマンスを引き出すのは、技術指導だけでなく「安心して戦える環境」の創出。'
+  },
+  {
+    name:'落合博満', role:'NPB 内野手・監督', avatar:'📊', color:'#a090ff', tags:['自信','努力','失敗'],
+    quote:'俺は天才ではない。人の3倍練習してきただけだ。',
+    story:'3度の三冠王を達成した落合は、天才と呼ばれることを否定し続けた。「私には特別な才能はない。ただ、人が休んでいるときも練習し続けた」というのが彼の持論。監督時代も「結果にこだわれ」と言い続け、勝負にシビアな姿勢を貫いた。しかし選手には「失敗を恐れてプレーするな。失敗は俺が責任をとる」と言い、思い切りのよいプレーを促した。',
+    lesson:'<b>学び：</b>「失敗の責任は自分がとる」というリーダーの言葉が、選手の思い切りを最大化する。'
+  },
+  {
+    name:'松坂大輔', role:'NPB・MLB 投手', avatar:'💫', color:'#ffd700', tags:['自信','プレッシャー','逆境'],
+    quote:'甲子園で投げているとき、不思議と怖いとは思わなかった。楽しくて仕方なかった。',
+    story:'1998年の甲子園。横浜高校の松坂は準決勝でノーヒットノーランを達成し、決勝では250球を超える力投でPL学園を下した。当時のインタビューで「プレッシャーを感じなかったか」と聞かれた彼は「感じていたと思うけど、それより楽しさが勝っていた」と答えた。「プレッシャーを楽しむ」という感覚が、後のMLBでの活躍にもつながっていった。',
+    lesson:'<b>学び：</b>プレッシャーを「楽しさ」に変換できるかどうかが、土壇場でのパフォーマンスを決める。'
+  },
+  {
+    name:'ムハマド・アリ', role:'ボクシング世界ヘビー級', avatar:'🥊', color:'#ff4444', tags:['自信','逆境','チーム'],
+    quote:'不可能とは、自らの力で世界を変えることを諦めない人間が使う言葉だ。',
+    story:'アリは試合前から「俺は最強だ」「あいつは〇ラウンドで倒す」と公言した。当時は「うぬぼれ」と批判されたが、これは計算されたメンタル戦略だった。公言することで自分を退路のない状況に追い込み、それが集中力と闘志を生んだ。また相手に心理的プレッシャーを与える効果もあった。ルーティン的な「言葉のセルフ宣言」は現代スポーツ心理学でも実証されている。',
+    lesson:'<b>学び：</b>「言葉で宣言する」ことは根拠のない自慢ではなく、自分へのコミットメント。脳は言葉を現実として処理する。'
+  },
+  {
+    name:'鈴木誠也', role:'NPB・MLB 外野手', avatar:'🦁', color:'#ff9070', tags:['集中','ルーティン'],
+    quote:'打席では何も考えていない。体が反応するだけ。それができるようになるまで練習するだけ。',
+    story:'広島時代、鈴木は打席での「頭を空にする技術」を追求した。打撃フォームをシンプルにし、打席前のルーティンを徹底することで「考えなくていい状態」を作り上げた。彼は「考えすぎると体が固まる。だから考えないでいいくらい練習する」と語る。MLB移籍後も、この哲学は変わっていない。',
+    lesson:'<b>学び：</b>「無心でプレーする」は偶然ではなく、「無心になれるまで準備する」という意図的な努力の結果。'
+  },
+  {
+    name:'黒田博樹', role:'NPB・MLB 投手', avatar:'⚔️', color:'#b0bcd4', tags:['逆境','自信','努力'],
+    quote:'メジャーリーグで結果が出なかったとき、「帰ってくるな」という声もあった。でも自分を信じ続けた。',
+    story:'ドジャース時代、黒田は長いスランプに苦しんだ。日本に帰国する選択肢もあったが、彼はメジャーに残ることを選んだ。「逃げたくなかった。自分が選んだ道をやり切りたかった」という言葉が残っている。後に広島への復帰を決めた際も、破格のメジャー契約を断り、大幅減俸でカープに戻った。「お金より気持ち」を貫いた選手として今も語り継がれる。',
+    lesson:'<b>学び：</b>逆境のとき、「逃げない」という選択自体がメンタルを強くする。続けることが自信の最大の根拠。'
+  },
+  {
+    name:'衣笠祥雄', role:'NPB 内野手', avatar:'🔩', color:'#64dcb4', tags:['逆境','努力','チーム'],
+    quote:'怪我は正直だ。誤魔化せない。だから真剣に向き合うしかない。',
+    story:'「鉄人」と呼ばれた衣笠は、連続試合出場記録2215試合を達成した。骨折した状態で出場し続けたこともあった。「なぜそこまでして出続けるのか」と問われた彼は「ファンと仲間との約束だから」と答えた。義務感ではなく、繋がりへの責任感が彼を突き動かしていた。引退後、「あのとき休まなくてよかった」と語った言葉は多くの選手に刺さった。',
+    lesson:'<b>学び：</b>「誰かのために」という動機は、「自分のために」より強い推進力になることがある。'
+  },
+  {
+    name:'野茂英雄', role:'NPB・MLB 投手', avatar:'🌀', color:'#a090ff', tags:['逆境','自信'],
+    quote:'日本を飛び出すとき、周囲はほとんど反対した。でも自分の可能性を信じたかった。',
+    story:'1995年、野茂はNPBとの契約でもめ、当時は「裏切り者」と批判されながらMLBに挑戦した。英語も話せず、文化も違う環境で、彼は「トルネード投法」でドジャースの先発を勝ち取り、ルーキーオブザイヤーを獲得。後に続く松井・イチロー・大谷翔平などの道を切り開いた。「誰も信じてくれなくても、自分だけは信じ続けた」という姿勢が歴史を変えた。',
+    lesson:'<b>学び：</b>「周りが信じてくれないとき」こそ、自分への信念が最も試される。その信念が実績を作る。'
+  },
+  {
+    name:'マリアノ・リベラ', role:'MLB 投手（クローザー）', avatar:'🗡️', color:'#00d4aa', tags:['集中','ルーティン','自信'],
+    quote:'マウンドに上がるとき、頭の中には1つのことしかない。あの1球をどこに投げるか、それだけ。',
+    story:'史上最高のクローザーと呼ばれるリベラは、キャリアを通じてほぼ1球種（カットボール）だけで652セーブを積み上げた。「なぜ球種を増やさないのか」と問われると「1球を極める方が100球種より怖い」と答えた。試合前には必ずチャペルで祈り、マウンドに上がる前の動作も毎回同じだった。シンプルさと一貫性が彼のメンタルの秘訣だった。',
+    lesson:'<b>学び：</b>「多くのことをうまくやろう」より「1つのことを極める」方が、プレッシャー下では強い。'
+  },
+  {
+    name:'カルロス・ベルトラン', role:'MLB 外野手', avatar:'🧊', color:'#ffc840', tags:['プレッシャー','集中'],
+    quote:'2006年のワールドシリーズで見逃し三振した。あの場面は一生忘れない。でもそれが私を育てた。',
+    story:'ニューヨーク・メッツのベルトランは、2006年NLCS第7戦の最終打席で、ウェインライトのカーブを見逃して三振。チームのシーズンが終わった。その後何年もその場面を批判され続けたが、彼は逃げなかった。「あの失敗があったから、次の場面では100%準備する意識が生まれた」と語った彼は、その後もクラッチプレーヤーとして活躍した。',
+    lesson:'<b>学び：</b>最大の失敗から逃げずに向き合い続けることが、メンタルを最も成長させる。'
+  },
+  {
+    name:'古田敦也', role:'NPB 捕手・監督', avatar:'🎭', color:'#ff9070', tags:['チーム','自信','集中'],
+    quote:'捕手の仕事は、投手を信頼させること。技術より先に心を整える。',
+    story:'ヤクルト黄金期の正捕手・古田は「頭脳の捕手」と呼ばれた。配球の巧みさだけでなく、マウンドでの声のかけ方・表情の作り方など、投手のメンタル管理が卓越していた。「ピンチのマウンドに行くとき、私はいつも笑顔で行く。投手が孤独を感じないように」という言葉が残っている。チームの精神的支柱として、ヤクルト4度の日本一を支えた。',
+    lesson:'<b>学び：</b>仲間のメンタルに気を配ることは、チームのパフォーマンスを最大化する最も重要なスキルの一つ。'
+  },
+  {
+    name:'清原和博', role:'NPB 内野手', avatar:'💣', color:'#ff4444', tags:['逆境','失敗'],
+    quote:'甲子園では負けた。でもあの経験があったから、その後のすべてを懸けることができた。',
+    story:'PL学園時代、清原は甲子園で桑田真澄と共に活躍したが、自身は甲子園優勝を果たせなかった。その悔しさをバネにプロ入りし、通算525本塁打を達成。「甲子園で優勝できなかった分、プロで取り返す」という思いが原動力だった。後に様々な困難を経験した彼は「スポーツの世界では、経験したことがすべて財産になる」と語るようになった。',
+    lesson:'<b>学び：</b>達成できなかった悔しさは消えない。でもその悔しさこそが、次の目標への最大のエネルギーになる。'
+  },
+];
+
+let currentEpFilter='all';
+function filterEp(btn,cat){
+  document.querySelectorAll('.ep-filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); currentEpFilter=cat; renderEpisodes();
+}
+function renderEpisodes(){
+  const list=document.getElementById('episode-list');
+  if(!list) return;
+  const filtered=EPISODES.filter(ep=>currentEpFilter==='all'||ep.tags.includes(currentEpFilter));
+  list.innerHTML=filtered.map(ep=>`
+    <div class="episode-card">
+      <div class="episode-card-header">
+        <div class="episode-avatar" style="background:${ep.color}22;border:2px solid ${ep.color}44">${ep.avatar}</div>
+        <div>
+          <div class="episode-name">${ep.name}</div>
+          <div class="episode-role">${ep.role}</div>
+          <div style="margin-top:5px">${ep.tags.map(t=>`<span class="episode-tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="episode-body">
+        <div class="episode-quote">「${ep.quote}」</div>
+        <div class="episode-story">${ep.story}</div>
+        <div class="episode-lesson">${ep.lesson}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchQATab(id){
+  const page=document.getElementById('page-qa');
+  page.querySelectorAll('.tab').forEach(t=>{
+    t.classList.toggle('active',t.getAttribute('onclick').includes("'"+id+"'"));
+  });
+  document.getElementById('qa-tab-qa').style.display=(id==='qa-tab-qa')?'block':'none';
+  document.getElementById('qa-tab-type').style.display=(id==='qa-tab-type')?'block':'none';
+  if(id==='qa-tab-qa') renderQA();
+}
+
+// ===== MENTAL TYPE DATA =====
+const TYPES={
+  t1:{
+    icon:'😰', title:'緊張しやすいタイプ',
+    color:'#ff9070',
+    desc:'試合前・大事な場面になると体が硬直し、頭が真っ白になりやすい。心拍数が上がり、手が震えたり声が出なくなることも。',
+    cause:'交感神経が過剰に活性化されやすい体質。また「失敗したらどうなるか」という未来への注意が緊張をさらに強める。',
+    quick:['4-7-8呼吸を3セット（副交感神経を即座に活性化）','肩を大きく上げて一気に落とす「肩すくめリリース」を2〜3回','足の裏がグラウンドに触れている感覚に意識を向ける（グラウンディング）','「緊張している＝準備できている」と言葉を変換する'],
+    root:['毎日の呼吸法練習で副交感神経スイッチを鍛える','試合前ルーティンを確立し「儀式」として繰り返す','プレッシャー練習（仲間に見られながら・時間制限など）を意図的に積む','過去の成功体験を記録し「緊張しても大丈夫だった」という証拠を蓄積する']
+  },
+  t2:{
+    icon:'😤', title:'カッとなりやすいタイプ',
+    color:'#ff8080',
+    desc:'審判の判定・自分のミス・仲間のエラーなどで瞬間的に怒りが爆発しやすい。感情が顔や態度に出てしまい、その後のプレーに影響する。',
+    cause:'感情の処理速度が速く（感情的反応性が高い）、かつ「こうあるべき」という強い基準を持っていることが多い。完璧主義傾向と関連することが多い。',
+    quick:['怒りを感じた瞬間に「今自分はカッとしている」とラベリングする','深呼吸1回で体の緊張を解く（怒りは呼吸が浅くなることで強化される）','グラブや帽子を触るリセットルーティンを実行する','「この怒りは今のプレーに役立つか？」と自分に問いかける'],
+    root:['普段から感情日誌をつけて「何がトリガーか」を把握する','「〜すべき」という基準を「〜できたら素晴らしい」に置き換える練習','怒りの強度を10段階で数字化する習慣（客観視する力を鍛える）','仲間のミスを「自分がカバーする機会」として解釈し直す']
+  },
+  t3:{
+    icon:'😶', title:'集中力が続かないタイプ',
+    color:'#9090ff',
+    desc:'試合中にボーっとしたり、余計なことを考えてしまう。守備で打球が来ないとき・ベンチにいるときに特に集中が途切れやすい。',
+    cause:'注意の「ON/OFF切り替え」が苦手。常にONを維持しようとして疲弊するか、OFFのままONに戻せないかのどちらか。また睡眠不足・栄養不足が根本にある場合も多い。',
+    quick:['キューワード（「見る」「次」「集中」など）を声に出して注意を引き戻す','体の感覚（グラブの重さ・足の裏）に5秒間意識を向ける','毎球「打球が来たらどうする？」のシミュレーションを繰り返す','深呼吸でリセットし「今この1球」だけに注目する'],
+    root:['マインドフルネス練習（1日5分の呼吸瞑想）で注意コントロール力を鍛える','集中のON/OFFを意図的に切り替える練習（イニング間に意識的にOFFにする）','睡眠7〜9時間を確保する（睡眠不足は集中力を最も低下させる）','試合中の「注意の置き場所」をポジション別に事前に決めておく']
+  },
+  t4:{
+    icon:'😔', title:'自信がない・消極的タイプ',
+    color:'#ffc840',
+    desc:'「どうせ自分は」「また失敗する」という思考が先に出て、プレーが消極的になりがち。思い切ったプレーができず、ミスを恐れて全力が出せない。',
+    cause:'成功体験の記憶が定着していない、または過去の失敗体験が強く記憶されているため、自己効力感（自分はできる）が育っていない。',
+    quick:['「今まで自分がうまくできた場面」を3つ即座に思い出す','「準備してきた自分を信頼する」という言葉を繰り返す','まず小さなプレー（声を出す・送りバントを確実に）を確実にやり切る','「全力でやったミスは成長のデータ」と意味を変換する'],
+    root:['毎日の練習後に「今日よかったこと1つ」を言語化して記録する','成功体験の記録帳（日誌・メモ）を作り試合前に読み返す習慣をつける','「うまくいった場面」のイメージトレーニングを毎朝5分行う','技術的な準備を徹底することで「準備した分だけ自信がある」状態を作る']
+  },
+  t5:{
+    icon:'😩', title:'引きずりやすいタイプ',
+    color:'#50c878',
+    desc:'エラー・三振・失点の後、気持ちの切り替えが遅く次のプレーに影響する。試合後も何時間も・何日も引きずることがある。',
+    cause:'失敗を「今起きた出来事」ではなく「自分の価値への評価」として受け取っているため、感情の処理に時間がかかる。',
+    quick:['リセットルーティンを即座に実行する（グラブを叩く→深呼吸→「次」）','「ミスをしたことは過去。今のプレーは新しいスタート」と声に出す','チームメートの声・グラウンドの音など外の情報に意識を向ける','「このミスから何を学ぶか？」を試合後に考えることにして今は置いておく'],
+    root:['リセットルーティンを練習から毎回実行して条件反射化する','「失敗＝自分の価値の低下ではない」という信念を繰り返し言語化する','失敗した後「何を学んだか」を書き出す習慣（意味づけ）をつける','練習で意図的にミスを起こし「リセットする」体験を積む']
+  },
+  t6:{
+    icon:'😐', title:'やる気が出ないタイプ',
+    color:'#00c8ff',
+    desc:'練習へのモチベーションが上がらない。試合でも「どうでもいいか」という感覚になることがある。野球が楽しくないと感じる時期がある。',
+    cause:'燃え尽き（バーンアウト）、目標の喪失、外からのプレッシャーだけで動いていて内発的動機が枯渇している可能性が高い。',
+    quick:['「なぜ野球を始めたか」を思い出す（最初の動機に戻る）','今日だけの小さな目標（「この1球だけ全力」）を1つ設定する','好きなプレー・得意なプレーを1つだけやってみる','音楽・動画など気持ちが上がるものをルーティンに取り入れる'],
+    root:['「結果」から「プロセスの楽しさ」に目標をシフトする','週1回、評価なしで自由に野球を楽しむ時間を設ける','短期・中期・長期の目標を再設定してワクワクできるものを持つ','バーンアウトのサイン（慢性疲労・無気力・欠席傾向）に早めに気づき休息を取る']
+  },
+  t7:{
+    icon:'🤯', title:'考えすぎる・完璧主義タイプ',
+    color:'#c864ff',
+    desc:'「もっとうまくできたはず」「こんなミスをしてはいけない」と常に高い基準で自分を評価する。考えすぎて動作が固くなったり、判断が遅れることがある。',
+    cause:'高い目標意識や向上心は強みだが、「完璧でなければ価値がない」という思考が自己批判・慢性不満につながっている。',
+    quick:['「80%できたら十分」という基準を意識する','試合中は「考える」より「感じて動く」を優先する（分析は後で）','キューワード1つだけを意識して動作をシンプルにする','「今の1球」だけに注目し、全体を考えるのをやめる'],
+    root:['「完璧主義」を「高い基準を持つ向上心」に言い換えて長所として活用する','自分の「良かった点」と「改善点」を1:1で振り返る習慣をつける','「失敗しても価値は変わらない」という信念を繰り返し言語化する','信頼できる仲間・コーチに「今日の評価」を聞く（客観的視点の獲得）']
+  },
+  t8:{
+    icon:'😟', title:'プレッシャーに弱いタイプ',
+    color:'#ffa030',
+    desc:'大事な場面・決勝・満塁など「ここ一番」というときに実力が出せない。平場ではできることが本番でできなくなる。',
+    cause:'「結果への注目」が過剰になり、「プロセスへの集中」が奪われる。「ここで失敗したら」という未来への注意が脳のリソースを消費する。',
+    quick:['「やることは練習と同じだ」という言葉で脳をリセットする','足の裏の感覚・グラブの重さなど体の感覚に意識を向ける','深呼吸→ルーティン実行という手順を機械的に繰り返す','「この1球・この1打席だけ」にフォーカスを絞る'],
+    root:['プレッシャー練習を積む（応援を頼む・ペナルティ付きの競争など）','成功した大事な場面の記憶を蓄積し「あのときもできた」を証拠にする','普段から「評価される状況」に意図的に慣れていく','メンタルリハーサル（試合のプレッシャー場面をイメージで繰り返す）']
+  },
+  t9:{
+    icon:'😞', title:'スランプから抜け出せないタイプ',
+    color:'#64dcb4',
+    desc:'いったんスランプに入ると長引く。修正しようとするほど深みにはまる感覚がある。自信と集中が同時に失われている。',
+    cause:'「結果を早く変えよう」という焦りが力みを生み、スランプを強化する悪循環に入っている。また複数の技術修正を同時に行うことで混乱が生じている。',
+    quick:['修正点を「今日は1点だけ」に絞る（複数同時修正はNG）','「ヒットを打つ」から「いいスウィングをする」に目標を変える','過去の好調時の映像・写真を見て感覚を思い出す','完全休養日を1日設けて脳と体をリフレッシュする'],
+    root:['「スランプは一時的な状態」という事実を繰り返し確認する','好調時と不調時の違いを映像で客観的に分析し1点だけ直す','自己批判ではなく「何が起きているか」を分析者の目で見る','成功体験を記録し「スランプから戻れた証拠」を蓄積しておく']
+  },
+  t10:{
+    icon:'😫', title:'他人の目が気になるタイプ',
+    color:'#ff7896',
+    desc:'観客・保護者・コーチ・仲間の目が気になってプレーが萎縮する。「見られている」意識が強く、ミスを恐れるあまり消極的になる。',
+    cause:'自己評価の基準が「他者の評価」に置かれているため、常に外からの視線が注意を奪う。承認欲求と自己価値感が結びついている。',
+    quick:['「見てもらっている→自分のプレーを見せる場」と意味を変える','ボール・グラブ・バットだけを見て外部の視線を意図的に遮断する','「このプレーの判断者は自分だ」という基準を心の中に置く','深呼吸で副交感神経を活性化し「外への注意」から「内への注意」に戻す'],
+    root:['「自分の価値は他者の評価では決まらない」という信念を繰り返し作る','練習から「ここが甲子園・ここに観客がいる」という状況でプレーする習慣','自分のプレーを自分で評価する（良かった点・改善点を自己採点）','プロセスへの集中（今の1球・今のスウィング）を習慣化する']
+  },
+  t11:{
+    icon:'🤥', title:'嘘をついてしまう・誤魔化してしまうタイプ',
+    color:'#ffb060',
+    desc:'ミスや失敗を正直に言えず、言い訳や嘘でその場をしのいでしまう。「バレなければいい」と思いつつも、後で罪悪感や自己嫌悪を感じる。コーチや仲間に本当のことを言えない状態が続いている。',
+    cause:'嘘や誤魔化しの根本にあるのは「怒られることへの恐怖」「失望させたくない」「自分を守りたい」という心理です。これは性格の問題ではなく、「正直に言っても安全だ」という安心感が環境の中で育っていないことが原因であることがほとんどです。また完璧主義が強い選手ほど「失敗した自分を見せたくない」という防衛反応として嘘が出やすくなります。',
+    quick:['「嘘をついた」と気づいたら、その場で訂正するより「次に正直にする」を目標にする（自己批判より前進）','「正直に言ったらどうなるか」を最悪のシナリオと現実的なシナリオで比べてみる','小さなことから「本当のことを言う」練習を積み重ねる（大きな嘘より先に小さな正直から）','嘘をついた後の罪悪感・自己嫌悪を「正直でいたい自分がいる証拠」としてポジティブに捉える'],
+    root:['「失敗を正直に言える環境かどうか」を見直す——怒られる環境では嘘は増える','「ミスをした」より「ミスを隠した」方が信頼を大きく損なうという事実を理解する','信頼できる一人（コーチ・仲間）に正直に話す経験を一度積む（「言えた」という成功体験が変化の始まり）','自分が嘘をつく「パターン」（どんな場面で・誰に対して多いか）を把握し、その状況への対策を考える','「正直でいる自分」のセルフイメージを作る——「自分は正直な選手だ」と繰り返し言葉にする']
+  }
+};
+
+function showType(id){
+  const t=TYPES[id];
+  if(!t) return;
+  const el=document.getElementById('type-detail');
+  const content=document.getElementById('type-content');
+  el.style.display='block';
+  content.innerHTML=`
+    <div class="basics-hero" style="border-color:${t.color}40;background:linear-gradient(135deg,${t.color}18,${t.color}06)">
+      <div class="basics-hero-title" style="color:${t.color}">${t.icon} ${t.title}</div>
+      <div class="basics-hero-text">${t.desc}</div>
+    </div>
+    <div class="basics-block">
+      <div class="basics-block-title" style="color:${t.color}">🔍 なぜこうなるのか（原因）</div>
+      <div class="basics-block-text">${t.cause}</div>
+    </div>
+    <div class="basics-block">
+      <div class="basics-block-title" style="color:${t.color}">⚡ 即効対処法（試合中でもすぐできる）</div>
+      <ul class="basics-list">${t.quick.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>
+    </div>
+    <div class="basics-block">
+      <div class="basics-block-title" style="color:${t.color}">🌱 根本改善法（継続することで変わる）</div>
+      <ul class="basics-list">${t.root.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>
+    </div>
+    <button class="btn btn-outline" style="margin-top:4px;font-size:0.8rem;padding:10px" onclick="document.getElementById('type-detail').style.display='none'">閉じる</button>
+  `;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
