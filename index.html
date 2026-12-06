@@ -170,7 +170,13 @@
 <div class="header">
   <div class="header-top">
     <div class="logo">MIND FIELD <span>BASEBALL MENTAL TRAINING</span></div>
-    <div style="font-size:0.8rem;color:var(--text-dim)" id="current-date"></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="font-size:0.8rem;color:var(--text-dim)" id="current-date"></div>
+      <a href="https://athlete-tracker-one.vercel.app/" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 8px;background:rgba(59,158,255,0.12);border:1px solid rgba(59,158,255,0.3);border-radius:9px;text-decoration:none;cursor:pointer;transition:all 0.2s" onclick="void(0)">
+        <span style="font-size:1.1rem;line-height:1">📋</span>
+        <span style="font-size:0.46rem;color:var(--accent);letter-spacing:0.5px;font-family:'Noto Sans JP';font-weight:500;white-space:nowrap">体調管理</span>
+      </a>
+    </div>
   </div>
   <!-- 日替わり名言バナー（header内に統合） -->
   <div class="daily-quote-bar" onclick="nextQuote()">
