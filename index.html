@@ -725,71 +725,48 @@
 <!-- 診断・相談ページ -->
 <div class="page" id="page-consult">
   <div class="container">
-    <div class="section-title">MIND CHECK</div>
-    <div class="section-sub">メンタルタイプ診断と悩み相談</div>
+    <div class="section-title">MIND TYPE</div>
+    <div class="section-sub">あなたのメンタルタイプを診断する</div>
 
-    <!-- タブ切り替え -->
-    <div class="tabs" style="margin-bottom:16px">
-      <div class="tab active" onclick="switchConsultTab('diag')">🔮 タイプ診断</div>
-      <div class="tab" onclick="switchConsultTab('chat')">💬 悩み相談</div>
-    </div>
-
-    <!-- 診断タブ -->
-    <div id="consult-diag">
-      <div id="diag-start">
-        <div class="card" style="text-align:center;padding:24px 16px">
-          <div style="font-size:2.5rem;margin-bottom:12px">🔮</div>
-          <div style="font-family:'Oswald',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--accent);margin-bottom:10px">メンタルタイプ診断</div>
-          <div style="font-size:0.82rem;color:var(--text-dim);line-height:1.7;margin-bottom:20px">10問の質問に答えて、あなたのメンタルタイプを診断します。<br>正直に答えることが大切です。</div>
-          <button class="btn" onclick="startDiag()">診断スタート</button>
+    <div id="diag-start">
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <div style="font-size:3rem;margin-bottom:14px">🔮</div>
+        <div style="font-family:'Oswald',sans-serif;font-size:1.2rem;letter-spacing:3px;color:var(--accent);margin-bottom:12px">MENTAL TYPE CHECK</div>
+        <div style="font-size:0.84rem;color:var(--text-dim);line-height:1.8;margin-bottom:8px">20問の質問に答えて<br>あなたのメンタルタイプを診断します</div>
+        <div style="font-size:0.75rem;color:rgba(138,172,206,0.4);margin-bottom:24px">所要時間：約3〜4分　正直に答えることが大切</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:24px">
+          <div style="text-align:center"><div style="font-size:1.4rem">🔥</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">炎型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">🧊</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">氷型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">⚡</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">雷型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">🌊</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">波型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">🪨</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">岩型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">🌪️</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">嵐型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">🌙</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">月型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">☀️</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">陽型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">🗡️</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">刃型</div></div>
+          <div style="text-align:center"><div style="font-size:1.4rem">🌱</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">芽型</div></div>
         </div>
-      </div>
-
-      <div id="diag-question" style="display:none">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-            <div style="font-size:0.7rem;color:var(--text-dim);letter-spacing:1px">質問 <span id="q-num">1</span> / 10</div>
-            <div style="font-size:0.7rem;color:var(--text-dim)" id="q-progress-label">0%</div>
-          </div>
-          <div style="height:4px;background:rgba(59,158,255,0.1);border-radius:4px;margin-bottom:20px;overflow:hidden">
-            <div id="q-progress-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;width:0%;transition:width 0.4s"></div>
-          </div>
-          <div id="q-text" style="font-size:1rem;font-weight:700;line-height:1.6;margin-bottom:24px;min-height:64px"></div>
-          <div id="q-options" style="display:flex;flex-direction:column;gap:10px"></div>
-        </div>
-      </div>
-
-      <div id="diag-result" style="display:none">
-        <div class="card" id="result-card">
-          <div id="result-content"></div>
-        </div>
-        <div style="display:flex;gap:10px;margin-top:4px">
-          <button class="btn btn-outline" style="font-size:0.8rem;padding:12px" onclick="restartDiag()">もう一度診断する</button>
-          <button class="btn" style="font-size:0.8rem;padding:12px" onclick="switchConsultTab('chat');document.getElementById('chat-prefill').value=window._diagType||''">この結果で相談する</button>
-        </div>
+        <button class="btn" onclick="startDiag()">診断スタート</button>
       </div>
     </div>
 
-    <!-- 相談タブ -->
-    <div id="consult-chat" style="display:none">
-      <div class="card" style="margin-bottom:12px">
-        <div style="font-size:0.65rem;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px">よくある悩み（タップで入力）</div>
-        <div style="display:flex;flex-wrap:wrap;gap:7px">
-          <button class="basics-nav-btn" onclick="setChat('試合でプレッシャーがかかると緊張して実力が出せない')">😰 プレッシャー</button>
-          <button class="basics-nav-btn" onclick="setChat('エラーや失敗を引きずって次のプレーに集中できない')">😔 引きずり</button>
-          <button class="basics-nav-btn" onclick="setChat('自分に自信が持てずプレーが消極的になってしまう')">😓 自信がない</button>
-          <button class="basics-nav-btn" onclick="setChat('スランプが続いていてなかなか抜け出せない')">📉 スランプ</button>
-          <button class="basics-nav-btn" onclick="setChat('集中力が続かずぼーっとしてしまう')">😶 集中できない</button>
-          <button class="basics-nav-btn" onclick="setChat('やる気が出なくて練習に行きたくない')">😩 やる気がない</button>
-          <button class="basics-nav-btn" onclick="setChat('周りの目が気になってのびのびプレーできない')">👀 人目が気になる</button>
-          <button class="basics-nav-btn" onclick="setChat('考えすぎてプレーが固くなってしまう')">🤯 考えすぎる</button>
-        </div>
-      </div>
+    <div id="diag-question" style="display:none">
       <div class="card">
-        <textarea id="chat-prefill" id="chat-input" placeholder="悩みを自由に書いてください（例：試合前に緊張しすぎて眠れない）" style="width:100%;background:transparent;border:none;color:var(--text);font-family:'Noto Sans JP';font-size:0.9rem;resize:none;outline:none;min-height:90px;line-height:1.6"></textarea>
-        <button class="btn" style="margin-top:12px" onclick="sendChat()">相談する</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-size:0.68rem;color:var(--text-dim);letter-spacing:1px">質問 <span id="q-num">1</span> / 20</div>
+          <div style="font-size:0.68rem;color:var(--gold)" id="q-progress-label">0%</div>
+        </div>
+        <div style="height:4px;background:rgba(59,158,255,0.1);border-radius:4px;margin-bottom:22px;overflow:hidden">
+          <div id="q-progress-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;width:0%;transition:width 0.5s"></div>
+        </div>
+        <div id="q-text" style="font-size:0.98rem;font-weight:700;line-height:1.65;margin-bottom:26px;min-height:72px;color:var(--text)"></div>
+        <div id="q-options" style="display:flex;flex-direction:column;gap:10px"></div>
       </div>
-      <div id="chat-answer" style="display:none;margin-top:4px"></div>
+    </div>
+
+    <div id="diag-result" style="display:none">
+      <div id="result-content"></div>
+      <button class="btn btn-outline" style="margin-top:12px;font-size:0.82rem;padding:13px" onclick="restartDiag()">もう一度診断する</button>
     </div>
   </div>
 </div>
@@ -1450,42 +1427,115 @@ function showType(id){
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-/* ===== 診断・相談タブ切り替え ===== */
-function switchConsultTab(tab){
-  document.getElementById('consult-diag').style.display = tab==='diag'?'block':'none';
-  document.getElementById('consult-chat').style.display = tab==='chat'?'block':'none';
-  document.querySelectorAll('#page-consult .tab').forEach((t,i)=>{
-    t.classList.toggle('active',(i===0&&tab==='diag')||(i===1&&tab==='chat'));
-  });
-}
-
-/* ===== メンタルタイプ診断 ===== */
-const DIAG_Q = [
-  {q:'試合の大事な場面（満塁・決勝・最終回など）でいつもより緊張・力みを感じることがある', keys:['pressure']},
-  {q:'ミスやエラーの後、気持ちを切り替えるのに時間がかかる', keys:['drag']},
-  {q:'「どうせ自分には無理」「また失敗する」とプレー前に思ってしまうことがある', keys:['lowconf']},
-  {q:'集中力が試合中に途切れ、ぼーっとしてしまう瞬間がある', keys:['focus']},
-  {q:'観客・保護者・コーチ・仲間の目が気になってプレーが萎縮することがある', keys:['gaze']},
-  {q:'考えすぎてプレーが固くなったり、判断が遅れることがある', keys:['over']},
-  {q:'スランプに入ると長引き、修正しようとするほど深みにはまる感覚がある', keys:['slump']},
-  {q:'練習へのモチベーションが上がらず、野球が楽しくないと感じる時期がある', keys:['unmotiv']},
-  {q:'ミスや失敗を正直に報告できず、言い訳や誤魔化しをしてしまうことがある', keys:['lie']},
-  {q:'「もっとうまくできたはず」「こんなミスをしてはいけない」と試合後に強く後悔する', keys:['perfect']},
-];
-const DIAG_TYPE_MAP = {
-  pressure:'t8', drag:'t5', lowconf:'t4', focus:'t3',
-  gaze:'t10', over:'t7', slump:'t9', unmotiv:'t6', lie:'t11', perfect:'t7'
+/* ===== メンタルタイプ定義（10タイプ） ===== */
+const MIND_TYPES = {
+  honoo:{icon:'🔥',name:'炎型',color:'#ff5533',
+    catch:'感情が武器の熱血漢',
+    desc:'感情エネルギーが人一倍強い。チームを鼓舞する力は圧倒的だが、怒りや焦りが爆発すると冷静な判断ができなくなる。「気持ちで負けない」という信念が強み。',
+    strong:['逆境で力が出る','チームの雰囲気を変えられる','諦めない粘り強さ'],
+    weak:['感情的になってミスが増える','怒りが空回りする','クールダウンに時間がかかる'],
+    train:['怒りを感じたら深呼吸3回してから行動する','「冷静＝弱い」ではなく「冷静＝最強」というイメージを持つ','試合後に「感情ログ」を書いて自分のパターンを把握する']
+  },
+  koori:{icon:'🧊',name:'氷型',color:'#50c8ff',
+    catch:'鉄壁の冷静さを持つ孤高の存在',
+    desc:'感情に乱されることなく、どんな場面でも淡々とプレーできる。ただし感情を「出さない」のではなく「感じていない」ように見えるため、チームから浮くことも。',
+    strong:['大舞台でも動じない','ミスを引きずらない','状況を冷静に分析できる'],
+    weak:['やる気が外から見えにくい','チームとの熱量のズレが生じる','逆境でスイッチが入りにくい'],
+    train:['試合前に「声に出す」ルーティンを意識的に作る','チームメートへの声がけを1試合5回以上意識する','内なる感情を「言語化」してコーチや仲間と共有する練習']
+  },
+  kaminari:{icon:'⚡',name:'雷型',color:'#ffd84d',
+    catch:'一瞬で空気を変える破壊力',
+    desc:'ここぞの場面での集中力・爆発力は10タイプ最強クラス。しかし波が激しく、調子のいい日と悪い日の差が大きい。コンディションで実力が大きく変わる。',
+    strong:['大事な場面で力を発揮する','短時間での集中力が高い','勝負強い瞬間を作れる'],
+    weak:['波が激しくムラがある','調子が出ないと実力の半分も出ない','コンディション管理が苦手'],
+    train:['睡眠・食事・ウォームアップのルーティンを固定する','「今日の調子」に左右されない「最低ラインのプレー」を決める','毎日の体調を記録してパターンを把握する']
+  },
+  nami:{icon:'🌊',name:'波型',color:'#00d4aa',
+    catch:'流れに乗ると誰も止められない',
+    desc:'チームや試合の「流れ」に敏感。いい流れのときは最高のパフォーマンスを発揮するが、悪い流れに引きずられると崩れていく。メンタルの浮き沈みが流れに直結する。',
+    strong:['チームが乗っているとき最大のパフォーマンス','雰囲気を読む力が高い','勢いに乗ると止まらない'],
+    weak:['流れが悪いと実力が出ない','ネガティブな空気に飲み込まれる','一度崩れると立て直しが遅い'],
+    train:['「流れが悪い」と感じたら意識的にルーティンに集中する','流れとは関係なく「今の1球」だけに意識を向ける練習','チームが悪い流れのとき率先して声を出す役割を担う']
+  },
+  iwa:{icon:'🪨',name:'岩型',color:'#c8a060',
+    catch:'どんな状況でも揺るがない大黒柱',
+    desc:'精神的な安定感・粘り強さはトップクラス。ミスをしても崩れにくく、安定したパフォーマンスを続ける。ただし柔軟性に欠けることがあり、切り替えや対応が遅れる場面も。',
+    strong:['どんな状況でも安定している','粘り強くプレーし続けられる','チームの精神的支柱になれる'],
+    weak:['融通が利かない・頑固','状況の変化への適応が遅い','ミスの切り替えが遅いことがある'],
+    train:['意図的に違うアプローチを試す「変化トレーニング」をする','コーチのアドバイスを「まず試す」という姿勢を持つ','「正解は一つではない」という思考を繰り返し言語化する']
+  },
+  arashi:{icon:'🌪️',name:'嵐型',color:'#c864ff',
+    catch:'誰よりも深く考え、誰よりも自分を追い詰める',
+    desc:'真面目で向上心が強い完璧主義タイプ。常に高い基準で自分を評価し、ミスを許せない。考えすぎて体が動かなくなることも。エネルギーを「考えること」に使いすぎる。',
+    strong:['高い目標意識と向上心','細かいところまで準備できる','技術的な成長スピードが速い'],
+    weak:['試合中に考えすぎて固くなる','完璧でないと自己評価が下がる','慢性的なプレッシャーで疲弊する'],
+    train:['「試合中は感じて動く・考えるのは試合後」ルールを守る','「80点でOK」という基準を意識的に設定する','毎日「今日よかった1つ」だけを言語化して寝る']
+  },
+  tsuki:{icon:'🌙',name:'月型',color:'#9090ff',
+    catch:'人の目を一番気にして、一番傷つく繊細さ',
+    desc:'周囲への観察力が高く、空気を読む力はチームトップクラス。しかし人の目・評価が気になりすぎて、のびのびプレーできない。ミスをひどく恐れ、萎縮してしまう。',
+    strong:['状況判断・空気読みが上手い','チームメートへの気遣いができる','人の痛みがわかる'],
+    weak:['人目が気になってプレーが萎縮','ミスを恐れて消極的になる','承認がないと不安になる'],
+    train:['「このプレーの判断者は自分だ」という基準を繰り返す','練習から「観客がいる想定」でプレーして慣れる','自分のプレーを自己採点する習慣（他者評価依存をなくす）']
+  },
+  taiyo:{icon:'☀️',name:'陽型',color:'#ffaa00',
+    catch:'チームに欠かせない太陽の存在、でも本番に弱い',
+    desc:'明るくムードメーカーな存在でチームに活力を与える。普段の練習では実力を発揮するが、大事な場面になると緊張して崩れやすい。楽しくないと実力が出ない。',
+    strong:['チームの雰囲気を明るくする','楽しい場では実力以上の力を発揮','仲間を鼓舞するコミュニケーション力'],
+    weak:['大事な場面で緊張して崩れる','シリアスな状況への適応が苦手','楽しくないとモチベーションが下がる'],
+    train:['「本番も練習も同じだ」というルーティンで脳をリセットする','シリアスな場面を楽しめるよう「挑戦の場」と意味を変える','試合前の緊張を「ワクワク」に変換するキーワードを決める']
+  },
+  yaiba:{icon:'🗡️',name:'刃型',color:'#ff7070',
+    catch:'鋭い集中力を持つが、折れやすい刃',
+    desc:'一点集中の集中力はNo.1。没頭すると圧倒的なパフォーマンスを発揮する。しかし脆さもあり、一度崩れると急速に自信を失う。メンタルの刃が折れると立て直しに時間がかかる。',
+    strong:['一点集中時の集中力が突出して高い','没頭できる場面での実力が高い','技術的な細部への意識が高い'],
+    weak:['崩れると急速に自信を失う','スランプからの回復に時間がかかる','オールオアナッシング思考になりやすい'],
+    train:['「崩れた後のリセット方法」を事前に決めて練習する','「0か100か」ではなく「60点のプレーを続ける」意識を持つ','スランプ脱出体験を記録して「戻れた証拠」を積み上げる']
+  },
+  me:{icon:'🌱',name:'芽型',color:'#50e050',
+    catch:'誰よりも伸びしろがある、成長の原石',
+    desc:'自信はまだ少ないが、素直さと向上心は本物。失敗を恐れて消極的になりがちだが、安心できる環境・成功体験を積み重ねることで大きく化ける可能性を秘めている。',
+    strong:['素直で吸収力が高い','向上心が高く努力を続けられる','失敗から学ぼうとする姿勢がある'],
+    weak:['自信がなく消極的なプレーになる','失敗を恐れてチャレンジできない','「どうせ自分は」という思考グセがある'],
+    train:['小さな成功体験を毎日1つ作って記録する','「全力でやったミスは成長のデータ」という意味に変換する','「準備してきた自分を信頼する」という言葉を試合前に繰り返す']
+  }
 };
-let diagAnswers = {};
+
+/* ===== 20問の質問（各タイプ2問ずつ） ===== */
+const DIAG_Q = [
+  {q:'試合中に感情的になって（怒り・焦り・興奮）冷静な判断ができなくなることがある',scores:{honoo:3,kaminari:1}},
+  {q:'チームが盛り上がっていないとき、自分から声を出したりムードを変えようとする',scores:{honoo:2,taiyo:3}},
+  {q:'ミスをしても感情を表に出さず、淡々と次のプレーに集中できる',scores:{koori:3,iwa:2}},
+  {q:'チームや周囲から「冷たい」「何を考えているかわからない」と言われることがある',scores:{koori:3,tsuki:1}},
+  {q:'調子がいい日と悪い日の差が激しく、コンディションで実力が大きく変わる',scores:{kaminari:3,nami:2}},
+  {q:'ここぞという大事な場面（決勝・満塁など）では普段以上の力が出ることがある',scores:{kaminari:2,yaiba:2}},
+  {q:'チームや試合全体の「流れ・雰囲気」に自分のプレーが左右されることが多い',scores:{nami:3,taiyo:2}},
+  {q:'チームが勢いに乗っているときは自分も最高のパフォーマンスができると感じる',scores:{nami:3,taiyo:1}},
+  {q:'精神的に崩れにくく、どんな状況でも一定のプレーを続けられる',scores:{iwa:3,koori:2}},
+  {q:'コーチや仲間のアドバイスに「まず試してみる」より「自分のやり方を貫く」ことが多い',scores:{iwa:3,arashi:1}},
+  {q:'考えすぎてプレーが固くなったり、頭で整理しようとするほど体が動かなくなる',scores:{arashi:3,yaiba:2}},
+  {q:'「もっとうまくできたはず」「このミスは許せない」と試合後に強く後悔することが多い',scores:{arashi:3,me:1}},
+  {q:'コーチや仲間・観客の目が気になってのびのびプレーできないことがある',scores:{tsuki:3,me:2}},
+  {q:'ミスをしたとき周りの反応が気になって、プレーより評価を意識してしまう',scores:{tsuki:3,me:1}},
+  {q:'チームの雰囲気作りやコミュニケーションには自信があり、積極的に関わっている',scores:{taiyo:3,honoo:1}},
+  {q:'楽しい雰囲気や緊張感のない場面では実力を発揮できるが、真剣な場面では萎縮することがある',scores:{taiyo:3,tsuki:1}},
+  {q:'一度集中モードに入ると周りの音や状況が気にならないほど没頭できることがある',scores:{yaiba:3,koori:1}},
+  {q:'スランプや不調が続くと、急速に自信を失って立て直しに時間がかかる',scores:{yaiba:3,me:2}},
+  {q:'自分に自信が持てず、プレーが消極的になってしまうことがよくある',scores:{me:3,tsuki:2}},
+  {q:'「どうせ自分には無理」「また失敗する」とプレー前に思ってしまうことがある',scores:{me:3,arashi:1}},
+];
+
+let diagScores = {};
 let diagIdx = 0;
 
 function startDiag(){
-  diagAnswers = {}; diagIdx = 0;
+  diagScores = {}; diagIdx = 0;
   document.getElementById('diag-start').style.display='none';
   document.getElementById('diag-result').style.display='none';
   document.getElementById('diag-question').style.display='block';
   showDiagQ();
 }
+
 function showDiagQ(){
   const q = DIAG_Q[diagIdx];
   const pct = Math.round(diagIdx/DIAG_Q.length*100);
@@ -1494,171 +1544,71 @@ function showDiagQ(){
   document.getElementById('q-progress-bar').style.width = pct+'%';
   document.getElementById('q-text').textContent = q.q;
   const opts = document.getElementById('q-options');
-  opts.innerHTML = '';
-  [['よくある（4点）','4'],['たまにある（3点）','3'],['あまりない（2点）','1'],['ほとんどない（1点）','0']].forEach(([label,val])=>{
-    const btn = document.createElement('button');
+  opts.innerHTML='';
+  [['A　とてもよくある',4],['B　たまにある',2],['C　あまりない',1],['D　ほとんどない',0]].forEach(([label,val])=>{
+    const btn=document.createElement('button');
     btn.className='btn btn-outline';
-    btn.style.cssText='text-align:left;padding:12px 16px;font-size:0.85rem;font-weight:500';
-    btn.textContent = label;
-    btn.onclick = ()=>{
-      q.keys.forEach(k=>{ diagAnswers[k] = (diagAnswers[k]||0) + parseInt(val); });
+    btn.style.cssText='text-align:left;padding:14px 16px;font-size:0.88rem;font-weight:500;letter-spacing:0.3px';
+    btn.textContent=label;
+    btn.onclick=()=>{
+      for(const[k,w] of Object.entries(q.scores)){
+        diagScores[k]=(diagScores[k]||0)+val*w;
+      }
       diagIdx++;
-      if(diagIdx < DIAG_Q.length){ showDiagQ(); }
-      else { showDiagResult(); }
+      if(diagIdx<DIAG_Q.length){ showDiagQ(); }
+      else{ showDiagResult(); }
     };
     opts.appendChild(btn);
   });
 }
+
 function showDiagResult(){
   document.getElementById('diag-question').style.display='none';
   document.getElementById('diag-result').style.display='block';
-  // スコアが最高のキーを探す
-  let topKey='pressure', topVal=-1;
-  for(const [k,v] of Object.entries(diagAnswers)){
-    if(v>topVal){ topVal=v; topKey=k; }
-  }
-  const typeId = DIAG_TYPE_MAP[topKey] || 't8';
-  const t = TYPES[typeId];
-  window._diagType = t ? t.title : '';
-  const rc = document.getElementById('result-content');
-  rc.innerHTML = `
-    <div style="text-align:center;margin-bottom:20px">
-      <div style="font-size:3rem;margin-bottom:8px">${t.icon}</div>
-      <div style="font-size:0.65rem;letter-spacing:3px;color:var(--text-dim);margin-bottom:6px">YOUR TYPE</div>
-      <div style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:${t.color};letter-spacing:1px">${t.title}</div>
+  // top2を出す
+  const sorted=Object.entries(diagScores).sort((a,b)=>b[1]-a[1]);
+  const topId=sorted[0][0];
+  const sub=sorted[1]?sorted[1][0]:null;
+  const t=MIND_TYPES[topId];
+  const s=sub?MIND_TYPES[sub]:null;
+  const rc=document.getElementById('result-content');
+  rc.innerHTML=`
+    <div class="card" style="border-color:${t.color}40;background:linear-gradient(145deg,${t.color}12,rgba(8,18,40,0.95))">
+      <div style="text-align:center;padding:8px 0 20px">
+        <div style="font-size:3.5rem;margin-bottom:10px;filter:drop-shadow(0 0 16px ${t.color}80)">${t.icon}</div>
+        <div style="font-size:0.6rem;letter-spacing:4px;color:var(--text-dim);margin-bottom:6px">YOUR MENTAL TYPE</div>
+        <div style="font-family:'Oswald',sans-serif;font-size:2rem;color:${t.color};letter-spacing:2px;text-shadow:0 0 20px ${t.color}60">${t.name}</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:1px">${t.catch}</div>
+      </div>
+      <div style="font-size:0.84rem;line-height:1.8;color:var(--text-dim);padding:14px;background:rgba(0,0,0,0.3);border-radius:10px;border-left:3px solid ${t.color};margin-bottom:18px">${t.desc}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+        <div style="padding:12px;background:rgba(0,255,120,0.05);border:1px solid rgba(0,255,120,0.15);border-radius:10px">
+          <div style="font-size:0.6rem;letter-spacing:2px;color:#50e090;margin-bottom:8px">💪 STRENGTH</div>
+          ${t.strong.map(x=>`<div style="font-size:0.76rem;line-height:1.6;color:var(--text);margin-bottom:4px">・${x}</div>`).join('')}
+        </div>
+        <div style="padding:12px;background:rgba(255,80,80,0.05);border:1px solid rgba(255,80,80,0.15);border-radius:10px">
+          <div style="font-size:0.6rem;letter-spacing:2px;color:#ff7070;margin-bottom:8px">⚠️ WEAKNESS</div>
+          ${t.weak.map(x=>`<div style="font-size:0.76rem;line-height:1.6;color:var(--text);margin-bottom:4px">・${x}</div>`).join('')}
+        </div>
+      </div>
+      <div style="font-size:0.65rem;letter-spacing:2.5px;color:${t.color};margin-bottom:10px">🎯 TRAINING POINT</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${t.train.map((x,i)=>`<div style="display:flex;gap:10px;padding:11px 13px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:9px;align-items:flex-start"><span style="font-family:'Oswald';color:${t.color};font-size:1rem;line-height:1.4;min-width:18px">${i+1}</span><span style="font-size:0.8rem;line-height:1.65;color:var(--text)">${x}</span></div>`).join('')}
+      </div>
+      ${s?`<div style="margin-top:16px;padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px">
+        <div style="font-size:0.6rem;letter-spacing:2px;color:var(--text-dim);margin-bottom:6px">SECONDARY TYPE（2番目に近いタイプ）</div>
+        <div style="font-size:1rem">${s.icon} <span style="color:${s.color};font-family:'Oswald';letter-spacing:1px">${s.name}</span> <span style="font-size:0.76rem;color:var(--text-dim)">— ${s.catch}</span></div>
+      </div>`:''}
     </div>
-    <div style="font-size:0.85rem;line-height:1.75;color:var(--text-dim);margin-bottom:16px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;border-left:3px solid ${t.color}">${t.desc}</div>
-    <div style="font-size:0.75rem;font-weight:700;color:${t.color};letter-spacing:1.5px;margin-bottom:10px">⚡ 今すぐできること</div>
-    <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px">
-      ${t.quick.slice(0,3).map(x=>`<li style="font-size:0.82rem;line-height:1.6;color:var(--text);padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:9px;border:1px solid rgba(255,255,255,0.07)">→ ${x}</li>`).join('')}
-    </ul>
-    <button class="btn btn-outline" style="margin-top:16px;font-size:0.78rem;padding:10px" onclick="showType('${typeId}');switchPage('qa')">詳しい解説を見る（Q&Aページ）</button>
   `;
+  document.getElementById('diag-result').scrollIntoView({behavior:'smooth',block:'start'});
 }
+
 function restartDiag(){
   document.getElementById('diag-result').style.display='none';
   document.getElementById('diag-start').style.display='block';
-}
-
-/* ===== 悩み相談システム ===== */
-function setChat(text){
-  document.getElementById('chat-prefill').value = text;
-}
-const CONSULT_DB = [
-  {keys:['プレッシャー','緊張','大事な場面','力んで','力む','本番'],
-   title:'プレッシャー・緊張について', icon:'😰',
-   ans:`大事な場面での緊張は「脳が本気になっているサイン」です。なくそうとしなくてOK。<br><br>
-<b>今すぐできること</b><br>
-・深呼吸（4秒吸って8秒吐く）を2〜3回繰り返す<br>
-・「やることは練習と同じだ」と声に出す<br>
-・足の裏とグラブの重さに意識を向ける<br><br>
-<b>続けると変わること</b><br>
-・プレッシャー練習（応援・ペナルティ付き競争）を積む<br>
-・成功した大事な場面の記憶を「証拠」として蓄積する<br>
-・メンタルリハーサル（場面をイメージで繰り返す）を朝5分行う`},
-  {keys:['引きずり','切り替え','ミスの後','エラーの後','失点','落ち込む'],
-   title:'気持ちの切り替えについて', icon:'😔',
-   ans:`ミスを引きずるのは「丁寧にやろうとしている証拠」でもあります。切り替えはスキルです。<br><br>
-<b>今すぐできること</b><br>
-・リセットルーティン（グラブを叩く→深呼吸→「次」）を即実行<br>
-・「ミスは過去。今のプレーは新しいスタート」と声に出す<br>
-・外の音（チームの声）に5秒間だけ意識を向ける<br><br>
-<b>続けると変わること</b><br>
-・毎球リセットルーティンを実行して条件反射化する<br>
-・「失敗＝自分の価値の低下ではない」という信念を繰り返し言語化する<br>
-・失敗から「何を学んだか」を試合後に書き出す習慣をつける`},
-  {keys:['自信','消極的','積極的になれない','どうせ','また失敗'],
-   title:'自信・積極性について', icon:'😓',
-   ans:`自信は「準備した分だけ増える」ものです。今日の準備が明日の自信になります。<br><br>
-<b>今すぐできること</b><br>
-・「今まで自分がうまくできた場面」を3つ思い出す<br>
-・「準備してきた自分を信頼する」という言葉を繰り返す<br>
-・まず小さなプレー（声を出す・送りバント）を確実にやり切る<br><br>
-<b>続けると変わること</b><br>
-・毎日の練習後に「今日よかったこと1つ」を言語化して記録する<br>
-・成功体験の記録帳を作り試合前に読み返す<br>
-・「うまくいった場面」のイメージトレーニングを毎朝5分行う`},
-  {keys:['スランプ','抜け出せない','打てない','打てなく','調子悪い','不調'],
-   title:'スランプ脱出について', icon:'📉',
-   ans:`スランプのとき「早く直そう」とすると逆効果になることが多いです。まず焦りを外してみましょう。<br><br>
-<b>今すぐできること</b><br>
-・修正点を「今日は1点だけ」に絞る（複数同時修正はNG）<br>
-・「ヒットを打つ」から「いいスウィングをする」に目標を変える<br>
-・過去の好調時の映像・写真を見て感覚を思い出す<br><br>
-<b>続けると変わること</b><br>
-・「スランプは一時的な状態」という事実を繰り返し確認する<br>
-・好調時と不調時の違いを映像で分析し1点だけ直す<br>
-・完全休養日を1日設けて脳と体をリフレッシュする`},
-  {keys:['集中','ぼーっと','注意','上の空','集中できない'],
-   title:'集中力について', icon:'😶',
-   ans:`集中力は「維持する」より「取り戻す」スキルを磨く方が現実的です。<br><br>
-<b>今すぐできること</b><br>
-・キューワード（「見る」「次」「集中」）を声に出して注意を引き戻す<br>
-・グラブの重さ・足の裏に5秒間意識を向ける<br>
-・毎球「打球が来たらどうする？」のシミュレーションをする<br><br>
-<b>続けると変わること</b><br>
-・毎日5分のマインドフルネス（呼吸瞑想）を継続する<br>
-・集中のON/OFFをイニング間に意図的に切り替える練習をする<br>
-・睡眠7〜9時間を確保する（睡眠不足が集中力を最も低下させる）`},
-  {keys:['やる気','モチベーション','楽しくない','行きたくない','めんどう','だるい'],
-   title:'やる気・モチベーションについて', icon:'😩',
-   ans:`やる気が出ないのは「脳が疲れているサイン」かもしれません。責めずに理由を探してみましょう。<br><br>
-<b>今すぐできること</b><br>
-・「なぜ野球を始めたか」を思い出す（最初の動機に戻る）<br>
-・今日だけの小さな目標（「この1球だけ全力」）を1つ決める<br>
-・好きなプレー・得意なプレーを1つやってみる<br><br>
-<b>続けると変わること</b><br>
-・「結果」から「プロセスの楽しさ」に目標をシフトする<br>
-・週1回、評価なしで自由に野球を楽しむ時間を持つ<br>
-・短期・中期・長期の目標を再設定してワクワクできるものを作る`},
-  {keys:['人目','見られている','観客','保護者','コーチ','仲間の目','萎縮'],
-   title:'人目が気になることについて', icon:'👀',
-   ans:`人の目が気になるのは「チームに貢献したい」という気持ちの裏返しでもあります。<br><br>
-<b>今すぐできること</b><br>
-・「見てもらっている→自分のプレーを見せる場」と意味を変える<br>
-・ボール・グラブ・バットだけを見て視線を外に向ける<br>
-・「このプレーの判断者は自分だ」という基準を心の中に置く<br><br>
-<b>続けると変わること</b><br>
-・「自分の価値は他者の評価では決まらない」という信念を繰り返し作る<br>
-・練習で「ここが甲子園」という状況を想定してプレーする<br>
-・自分のプレーを自分で評価する習慣（自己採点）をつける`},
-  {keys:['考えすぎ','完璧','固くなる','頭で考えて','もっとうまく'],
-   title:'考えすぎ・完璧主義について', icon:'🤯',
-   ans:`高い基準を持つのは強みです。ただ「試合中の分析」は試合後に回すのがコツです。<br><br>
-<b>今すぐできること</b><br>
-・「80%できたら十分」という基準を意識する<br>
-・試合中は「考える」より「感じて動く」を優先する<br>
-・キューワード1つだけを意識して動作をシンプルにする<br><br>
-<b>続けると変わること</b><br>
-・「良かった点：改善点＝1:1」で振り返る習慣をつける<br>
-・「失敗しても価値は変わらない」という信念を繰り返し言語化する<br>
-・信頼できる人に「今日の評価」を聞いて客観的視点を持つ`},
-];
-function sendChat(){
-  const input = document.getElementById('chat-prefill');
-  const text = (input.value||'').trim();
-  if(!text){ input.style.border='1px solid rgba(255,80,80,0.5)'; return; }
-  input.style.border='none';
-  const ansDiv = document.getElementById('chat-answer');
-  ansDiv.style.display='block';
-  // キーワードマッチ
-  const lower = text;
-  let best = null, bestScore = 0;
-  for(const item of CONSULT_DB){
-    const score = item.keys.filter(k=>lower.includes(k)).length;
-    if(score>bestScore){ bestScore=score; best=item; }
-  }
-  if(!best){
-    ansDiv.innerHTML=`<div class="card"><div style="font-size:1.3rem;margin-bottom:10px">🧠</div><div style="font-size:0.85rem;line-height:1.75;color:var(--text-dim)">悩みを受け取りました。<br>具体的にどんな場面で起きているか、もう少し詳しく書いてみてください。<br>例：「試合前に」「エラーした後に」「チームメートの目が」など。</div></div>`;
-    return;
-  }
-  ansDiv.innerHTML=`<div class="card">
-    <div style="font-size:0.65rem;letter-spacing:2px;color:var(--text-dim);margin-bottom:12px">ADVICE</div>
-    <div style="font-size:1.1rem;margin-bottom:6px">${best.icon} <b style="color:var(--accent)">${best.title}</b></div>
-    <div style="font-size:0.85rem;line-height:1.85;color:var(--text);margin-top:12px">${best.ans}</div>
-    <button class="btn btn-outline" style="margin-top:16px;font-size:0.78rem;padding:10px" onclick="document.getElementById('chat-answer').style.display='none';document.getElementById('chat-prefill').value=''">別の悩みを相談する</button>
-  </div>`;
-  ansDiv.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('page-consult').scrollTo(0,0);
+  window.scrollTo(0,0);
 }
 
 </script>
