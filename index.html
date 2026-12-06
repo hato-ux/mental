@@ -722,12 +722,85 @@
   </div>
 </div>
 
+<!-- 診断・相談ページ -->
+<div class="page" id="page-consult">
+  <div class="container">
+    <div class="section-title">MIND CHECK</div>
+    <div class="section-sub">メンタルタイプ診断と悩み相談</div>
+
+    <!-- タブ切り替え -->
+    <div class="tabs" style="margin-bottom:16px">
+      <div class="tab active" onclick="switchConsultTab('diag')">🔮 タイプ診断</div>
+      <div class="tab" onclick="switchConsultTab('chat')">💬 悩み相談</div>
+    </div>
+
+    <!-- 診断タブ -->
+    <div id="consult-diag">
+      <div id="diag-start">
+        <div class="card" style="text-align:center;padding:24px 16px">
+          <div style="font-size:2.5rem;margin-bottom:12px">🔮</div>
+          <div style="font-family:'Oswald',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--accent);margin-bottom:10px">メンタルタイプ診断</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);line-height:1.7;margin-bottom:20px">10問の質問に答えて、あなたのメンタルタイプを診断します。<br>正直に答えることが大切です。</div>
+          <button class="btn" onclick="startDiag()">診断スタート</button>
+        </div>
+      </div>
+
+      <div id="diag-question" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div style="font-size:0.7rem;color:var(--text-dim);letter-spacing:1px">質問 <span id="q-num">1</span> / 10</div>
+            <div style="font-size:0.7rem;color:var(--text-dim)" id="q-progress-label">0%</div>
+          </div>
+          <div style="height:4px;background:rgba(59,158,255,0.1);border-radius:4px;margin-bottom:20px;overflow:hidden">
+            <div id="q-progress-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:4px;width:0%;transition:width 0.4s"></div>
+          </div>
+          <div id="q-text" style="font-size:1rem;font-weight:700;line-height:1.6;margin-bottom:24px;min-height:64px"></div>
+          <div id="q-options" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </div>
+
+      <div id="diag-result" style="display:none">
+        <div class="card" id="result-card">
+          <div id="result-content"></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button class="btn btn-outline" style="font-size:0.8rem;padding:12px" onclick="restartDiag()">もう一度診断する</button>
+          <button class="btn" style="font-size:0.8rem;padding:12px" onclick="switchConsultTab('chat');document.getElementById('chat-prefill').value=window._diagType||''">この結果で相談する</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 相談タブ -->
+    <div id="consult-chat" style="display:none">
+      <div class="card" style="margin-bottom:12px">
+        <div style="font-size:0.65rem;letter-spacing:2px;color:var(--text-dim);margin-bottom:10px">よくある悩み（タップで入力）</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px">
+          <button class="basics-nav-btn" onclick="setChat('試合でプレッシャーがかかると緊張して実力が出せない')">😰 プレッシャー</button>
+          <button class="basics-nav-btn" onclick="setChat('エラーや失敗を引きずって次のプレーに集中できない')">😔 引きずり</button>
+          <button class="basics-nav-btn" onclick="setChat('自分に自信が持てずプレーが消極的になってしまう')">😓 自信がない</button>
+          <button class="basics-nav-btn" onclick="setChat('スランプが続いていてなかなか抜け出せない')">📉 スランプ</button>
+          <button class="basics-nav-btn" onclick="setChat('集中力が続かずぼーっとしてしまう')">😶 集中できない</button>
+          <button class="basics-nav-btn" onclick="setChat('やる気が出なくて練習に行きたくない')">😩 やる気がない</button>
+          <button class="basics-nav-btn" onclick="setChat('周りの目が気になってのびのびプレーできない')">👀 人目が気になる</button>
+          <button class="basics-nav-btn" onclick="setChat('考えすぎてプレーが固くなってしまう')">🤯 考えすぎる</button>
+        </div>
+      </div>
+      <div class="card">
+        <textarea id="chat-prefill" id="chat-input" placeholder="悩みを自由に書いてください（例：試合前に緊張しすぎて眠れない）" style="width:100%;background:transparent;border:none;color:var(--text);font-family:'Noto Sans JP';font-size:0.9rem;resize:none;outline:none;min-height:90px;line-height:1.6"></textarea>
+        <button class="btn" style="margin-top:12px" onclick="sendChat()">相談する</button>
+      </div>
+      <div id="chat-answer" style="display:none;margin-top:4px"></div>
+    </div>
+  </div>
+</div>
+
 <nav class="nav">
   <button class="nav-btn active" onclick="switchPage('routine')" id="nav-routine"><span class="icon">📋</span>ルーティン</button>
   <button class="nav-btn" onclick="switchPage('breath')" id="nav-breath"><span class="icon">💨</span>呼吸法</button>
   <button class="nav-btn" onclick="switchPage('basics')" id="nav-basics"><span class="icon">🧠</span>基礎知識</button>
   <button class="nav-btn" onclick="switchPage('qa')" id="nav-qa"><span class="icon">❓</span>Q&amp;A</button>
   <button class="nav-btn" onclick="switchPage('episode')" id="nav-episode"><span class="icon">💬</span>名言</button>
+  <button class="nav-btn" onclick="switchPage('consult')" id="nav-consult"><span class="icon">🔮</span>診断</button>
 </nav>
 
 <script>
@@ -1376,6 +1449,218 @@ function showType(id){
   `;
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+/* ===== 診断・相談タブ切り替え ===== */
+function switchConsultTab(tab){
+  document.getElementById('consult-diag').style.display = tab==='diag'?'block':'none';
+  document.getElementById('consult-chat').style.display = tab==='chat'?'block':'none';
+  document.querySelectorAll('#page-consult .tab').forEach((t,i)=>{
+    t.classList.toggle('active',(i===0&&tab==='diag')||(i===1&&tab==='chat'));
+  });
+}
+
+/* ===== メンタルタイプ診断 ===== */
+const DIAG_Q = [
+  {q:'試合の大事な場面（満塁・決勝・最終回など）でいつもより緊張・力みを感じることがある', keys:['pressure']},
+  {q:'ミスやエラーの後、気持ちを切り替えるのに時間がかかる', keys:['drag']},
+  {q:'「どうせ自分には無理」「また失敗する」とプレー前に思ってしまうことがある', keys:['lowconf']},
+  {q:'集中力が試合中に途切れ、ぼーっとしてしまう瞬間がある', keys:['focus']},
+  {q:'観客・保護者・コーチ・仲間の目が気になってプレーが萎縮することがある', keys:['gaze']},
+  {q:'考えすぎてプレーが固くなったり、判断が遅れることがある', keys:['over']},
+  {q:'スランプに入ると長引き、修正しようとするほど深みにはまる感覚がある', keys:['slump']},
+  {q:'練習へのモチベーションが上がらず、野球が楽しくないと感じる時期がある', keys:['unmotiv']},
+  {q:'ミスや失敗を正直に報告できず、言い訳や誤魔化しをしてしまうことがある', keys:['lie']},
+  {q:'「もっとうまくできたはず」「こんなミスをしてはいけない」と試合後に強く後悔する', keys:['perfect']},
+];
+const DIAG_TYPE_MAP = {
+  pressure:'t8', drag:'t5', lowconf:'t4', focus:'t3',
+  gaze:'t10', over:'t7', slump:'t9', unmotiv:'t6', lie:'t11', perfect:'t7'
+};
+let diagAnswers = {};
+let diagIdx = 0;
+
+function startDiag(){
+  diagAnswers = {}; diagIdx = 0;
+  document.getElementById('diag-start').style.display='none';
+  document.getElementById('diag-result').style.display='none';
+  document.getElementById('diag-question').style.display='block';
+  showDiagQ();
+}
+function showDiagQ(){
+  const q = DIAG_Q[diagIdx];
+  const pct = Math.round(diagIdx/DIAG_Q.length*100);
+  document.getElementById('q-num').textContent = diagIdx+1;
+  document.getElementById('q-progress-label').textContent = pct+'%';
+  document.getElementById('q-progress-bar').style.width = pct+'%';
+  document.getElementById('q-text').textContent = q.q;
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  [['よくある（4点）','4'],['たまにある（3点）','3'],['あまりない（2点）','1'],['ほとんどない（1点）','0']].forEach(([label,val])=>{
+    const btn = document.createElement('button');
+    btn.className='btn btn-outline';
+    btn.style.cssText='text-align:left;padding:12px 16px;font-size:0.85rem;font-weight:500';
+    btn.textContent = label;
+    btn.onclick = ()=>{
+      q.keys.forEach(k=>{ diagAnswers[k] = (diagAnswers[k]||0) + parseInt(val); });
+      diagIdx++;
+      if(diagIdx < DIAG_Q.length){ showDiagQ(); }
+      else { showDiagResult(); }
+    };
+    opts.appendChild(btn);
+  });
+}
+function showDiagResult(){
+  document.getElementById('diag-question').style.display='none';
+  document.getElementById('diag-result').style.display='block';
+  // スコアが最高のキーを探す
+  let topKey='pressure', topVal=-1;
+  for(const [k,v] of Object.entries(diagAnswers)){
+    if(v>topVal){ topVal=v; topKey=k; }
+  }
+  const typeId = DIAG_TYPE_MAP[topKey] || 't8';
+  const t = TYPES[typeId];
+  window._diagType = t ? t.title : '';
+  const rc = document.getElementById('result-content');
+  rc.innerHTML = `
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:3rem;margin-bottom:8px">${t.icon}</div>
+      <div style="font-size:0.65rem;letter-spacing:3px;color:var(--text-dim);margin-bottom:6px">YOUR TYPE</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:${t.color};letter-spacing:1px">${t.title}</div>
+    </div>
+    <div style="font-size:0.85rem;line-height:1.75;color:var(--text-dim);margin-bottom:16px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;border-left:3px solid ${t.color}">${t.desc}</div>
+    <div style="font-size:0.75rem;font-weight:700;color:${t.color};letter-spacing:1.5px;margin-bottom:10px">⚡ 今すぐできること</div>
+    <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px">
+      ${t.quick.slice(0,3).map(x=>`<li style="font-size:0.82rem;line-height:1.6;color:var(--text);padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:9px;border:1px solid rgba(255,255,255,0.07)">→ ${x}</li>`).join('')}
+    </ul>
+    <button class="btn btn-outline" style="margin-top:16px;font-size:0.78rem;padding:10px" onclick="showType('${typeId}');switchPage('qa')">詳しい解説を見る（Q&Aページ）</button>
+  `;
+}
+function restartDiag(){
+  document.getElementById('diag-result').style.display='none';
+  document.getElementById('diag-start').style.display='block';
+}
+
+/* ===== 悩み相談システム ===== */
+function setChat(text){
+  document.getElementById('chat-prefill').value = text;
+}
+const CONSULT_DB = [
+  {keys:['プレッシャー','緊張','大事な場面','力んで','力む','本番'],
+   title:'プレッシャー・緊張について', icon:'😰',
+   ans:`大事な場面での緊張は「脳が本気になっているサイン」です。なくそうとしなくてOK。<br><br>
+<b>今すぐできること</b><br>
+・深呼吸（4秒吸って8秒吐く）を2〜3回繰り返す<br>
+・「やることは練習と同じだ」と声に出す<br>
+・足の裏とグラブの重さに意識を向ける<br><br>
+<b>続けると変わること</b><br>
+・プレッシャー練習（応援・ペナルティ付き競争）を積む<br>
+・成功した大事な場面の記憶を「証拠」として蓄積する<br>
+・メンタルリハーサル（場面をイメージで繰り返す）を朝5分行う`},
+  {keys:['引きずり','切り替え','ミスの後','エラーの後','失点','落ち込む'],
+   title:'気持ちの切り替えについて', icon:'😔',
+   ans:`ミスを引きずるのは「丁寧にやろうとしている証拠」でもあります。切り替えはスキルです。<br><br>
+<b>今すぐできること</b><br>
+・リセットルーティン（グラブを叩く→深呼吸→「次」）を即実行<br>
+・「ミスは過去。今のプレーは新しいスタート」と声に出す<br>
+・外の音（チームの声）に5秒間だけ意識を向ける<br><br>
+<b>続けると変わること</b><br>
+・毎球リセットルーティンを実行して条件反射化する<br>
+・「失敗＝自分の価値の低下ではない」という信念を繰り返し言語化する<br>
+・失敗から「何を学んだか」を試合後に書き出す習慣をつける`},
+  {keys:['自信','消極的','積極的になれない','どうせ','また失敗'],
+   title:'自信・積極性について', icon:'😓',
+   ans:`自信は「準備した分だけ増える」ものです。今日の準備が明日の自信になります。<br><br>
+<b>今すぐできること</b><br>
+・「今まで自分がうまくできた場面」を3つ思い出す<br>
+・「準備してきた自分を信頼する」という言葉を繰り返す<br>
+・まず小さなプレー（声を出す・送りバント）を確実にやり切る<br><br>
+<b>続けると変わること</b><br>
+・毎日の練習後に「今日よかったこと1つ」を言語化して記録する<br>
+・成功体験の記録帳を作り試合前に読み返す<br>
+・「うまくいった場面」のイメージトレーニングを毎朝5分行う`},
+  {keys:['スランプ','抜け出せない','打てない','打てなく','調子悪い','不調'],
+   title:'スランプ脱出について', icon:'📉',
+   ans:`スランプのとき「早く直そう」とすると逆効果になることが多いです。まず焦りを外してみましょう。<br><br>
+<b>今すぐできること</b><br>
+・修正点を「今日は1点だけ」に絞る（複数同時修正はNG）<br>
+・「ヒットを打つ」から「いいスウィングをする」に目標を変える<br>
+・過去の好調時の映像・写真を見て感覚を思い出す<br><br>
+<b>続けると変わること</b><br>
+・「スランプは一時的な状態」という事実を繰り返し確認する<br>
+・好調時と不調時の違いを映像で分析し1点だけ直す<br>
+・完全休養日を1日設けて脳と体をリフレッシュする`},
+  {keys:['集中','ぼーっと','注意','上の空','集中できない'],
+   title:'集中力について', icon:'😶',
+   ans:`集中力は「維持する」より「取り戻す」スキルを磨く方が現実的です。<br><br>
+<b>今すぐできること</b><br>
+・キューワード（「見る」「次」「集中」）を声に出して注意を引き戻す<br>
+・グラブの重さ・足の裏に5秒間意識を向ける<br>
+・毎球「打球が来たらどうする？」のシミュレーションをする<br><br>
+<b>続けると変わること</b><br>
+・毎日5分のマインドフルネス（呼吸瞑想）を継続する<br>
+・集中のON/OFFをイニング間に意図的に切り替える練習をする<br>
+・睡眠7〜9時間を確保する（睡眠不足が集中力を最も低下させる）`},
+  {keys:['やる気','モチベーション','楽しくない','行きたくない','めんどう','だるい'],
+   title:'やる気・モチベーションについて', icon:'😩',
+   ans:`やる気が出ないのは「脳が疲れているサイン」かもしれません。責めずに理由を探してみましょう。<br><br>
+<b>今すぐできること</b><br>
+・「なぜ野球を始めたか」を思い出す（最初の動機に戻る）<br>
+・今日だけの小さな目標（「この1球だけ全力」）を1つ決める<br>
+・好きなプレー・得意なプレーを1つやってみる<br><br>
+<b>続けると変わること</b><br>
+・「結果」から「プロセスの楽しさ」に目標をシフトする<br>
+・週1回、評価なしで自由に野球を楽しむ時間を持つ<br>
+・短期・中期・長期の目標を再設定してワクワクできるものを作る`},
+  {keys:['人目','見られている','観客','保護者','コーチ','仲間の目','萎縮'],
+   title:'人目が気になることについて', icon:'👀',
+   ans:`人の目が気になるのは「チームに貢献したい」という気持ちの裏返しでもあります。<br><br>
+<b>今すぐできること</b><br>
+・「見てもらっている→自分のプレーを見せる場」と意味を変える<br>
+・ボール・グラブ・バットだけを見て視線を外に向ける<br>
+・「このプレーの判断者は自分だ」という基準を心の中に置く<br><br>
+<b>続けると変わること</b><br>
+・「自分の価値は他者の評価では決まらない」という信念を繰り返し作る<br>
+・練習で「ここが甲子園」という状況を想定してプレーする<br>
+・自分のプレーを自分で評価する習慣（自己採点）をつける`},
+  {keys:['考えすぎ','完璧','固くなる','頭で考えて','もっとうまく'],
+   title:'考えすぎ・完璧主義について', icon:'🤯',
+   ans:`高い基準を持つのは強みです。ただ「試合中の分析」は試合後に回すのがコツです。<br><br>
+<b>今すぐできること</b><br>
+・「80%できたら十分」という基準を意識する<br>
+・試合中は「考える」より「感じて動く」を優先する<br>
+・キューワード1つだけを意識して動作をシンプルにする<br><br>
+<b>続けると変わること</b><br>
+・「良かった点：改善点＝1:1」で振り返る習慣をつける<br>
+・「失敗しても価値は変わらない」という信念を繰り返し言語化する<br>
+・信頼できる人に「今日の評価」を聞いて客観的視点を持つ`},
+];
+function sendChat(){
+  const input = document.getElementById('chat-prefill');
+  const text = (input.value||'').trim();
+  if(!text){ input.style.border='1px solid rgba(255,80,80,0.5)'; return; }
+  input.style.border='none';
+  const ansDiv = document.getElementById('chat-answer');
+  ansDiv.style.display='block';
+  // キーワードマッチ
+  const lower = text;
+  let best = null, bestScore = 0;
+  for(const item of CONSULT_DB){
+    const score = item.keys.filter(k=>lower.includes(k)).length;
+    if(score>bestScore){ bestScore=score; best=item; }
+  }
+  if(!best){
+    ansDiv.innerHTML=`<div class="card"><div style="font-size:1.3rem;margin-bottom:10px">🧠</div><div style="font-size:0.85rem;line-height:1.75;color:var(--text-dim)">悩みを受け取りました。<br>具体的にどんな場面で起きているか、もう少し詳しく書いてみてください。<br>例：「試合前に」「エラーした後に」「チームメートの目が」など。</div></div>`;
+    return;
+  }
+  ansDiv.innerHTML=`<div class="card">
+    <div style="font-size:0.65rem;letter-spacing:2px;color:var(--text-dim);margin-bottom:12px">ADVICE</div>
+    <div style="font-size:1.1rem;margin-bottom:6px">${best.icon} <b style="color:var(--accent)">${best.title}</b></div>
+    <div style="font-size:0.85rem;line-height:1.85;color:var(--text);margin-top:12px">${best.ans}</div>
+    <button class="btn btn-outline" style="margin-top:16px;font-size:0.78rem;padding:10px" onclick="document.getElementById('chat-answer').style.display='none';document.getElementById('chat-prefill').value=''">別の悩みを相談する</button>
+  </div>`;
+  ansDiv.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 </script>
 </body>
 </html>
