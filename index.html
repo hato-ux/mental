@@ -747,6 +747,15 @@
           <div style="text-align:center"><div style="font-size:1.4rem">🌱</div><div style="font-size:0.58rem;color:var(--text-dim);margin-top:3px">芽型</div></div>
         </div>
         <button class="btn" onclick="startDiag()">診断スタート</button>
+        <button class="btn btn-outline" style="margin-top:10px;font-size:0.82rem" onclick="showAllTypes()">全タイプを見る</button>
+      </div>
+      <!-- 全タイプ一覧 -->
+      <div id="all-types" style="display:none;margin-top:4px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-size:0.65rem;letter-spacing:2.5px;color:var(--text-dim)">ALL 10 TYPES</div>
+          <button class="btn btn-outline btn-sm" onclick="hideAllTypes()">閉じる</button>
+        </div>
+        <div id="type-cards-list"></div>
       </div>
     </div>
 
@@ -1607,8 +1616,51 @@ function showDiagResult(){
 function restartDiag(){
   document.getElementById('diag-result').style.display='none';
   document.getElementById('diag-start').style.display='block';
-  document.getElementById('page-consult').scrollTo(0,0);
+  document.getElementById('all-types').style.display='none';
   window.scrollTo(0,0);
+}
+
+function showAllTypes(){
+  const container = document.getElementById('type-cards-list');
+  container.innerHTML = Object.entries(MIND_TYPES).map(([id,t])=>`
+    <div class="card" style="border-color:${t.color}30;margin-bottom:10px;cursor:pointer" onclick="toggleTypeDetail('td-${id}')">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:2rem;filter:drop-shadow(0 0 8px ${t.color}60)">${t.icon}</div>
+        <div style="flex:1">
+          <div style="font-family:'Oswald';font-size:1.1rem;color:${t.color};letter-spacing:1.5px">${t.name}</div>
+          <div style="font-size:0.74rem;color:var(--text-dim);margin-top:2px">${t.catch}</div>
+        </div>
+        <div style="font-size:0.7rem;color:var(--text-dim)">▼</div>
+      </div>
+      <div id="td-${id}" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.07)">
+        <div style="font-size:0.83rem;line-height:1.75;color:var(--text-dim);margin-bottom:14px;padding:12px;background:rgba(0,0,0,0.3);border-radius:9px;border-left:3px solid ${t.color}">${t.desc}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+          <div style="padding:10px;background:rgba(0,255,120,0.05);border:1px solid rgba(0,255,120,0.12);border-radius:9px">
+            <div style="font-size:0.58rem;letter-spacing:2px;color:#50e090;margin-bottom:7px">💪 強み</div>
+            ${t.strong.map(x=>`<div style="font-size:0.74rem;line-height:1.6;color:var(--text);margin-bottom:3px">・${x}</div>`).join('')}
+          </div>
+          <div style="padding:10px;background:rgba(255,80,80,0.05);border:1px solid rgba(255,80,80,0.12);border-radius:9px">
+            <div style="font-size:0.58rem;letter-spacing:2px;color:#ff7070;margin-bottom:7px">⚠️ 弱み</div>
+            ${t.weak.map(x=>`<div style="font-size:0.74rem;line-height:1.6;color:var(--text);margin-bottom:3px">・${x}</div>`).join('')}
+          </div>
+        </div>
+        <div style="font-size:0.6rem;letter-spacing:2px;color:${t.color};margin-bottom:8px">🎯 トレーニングポイント</div>
+        ${t.train.map((x,i)=>`<div style="display:flex;gap:9px;padding:9px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;margin-bottom:6px;align-items:flex-start"><span style="font-family:'Oswald';color:${t.color};font-size:0.9rem;min-width:16px">${i+1}</span><span style="font-size:0.78rem;line-height:1.65;color:var(--text)">${x}</span></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('all-types').style.display='block';
+  document.getElementById('all-types').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function hideAllTypes(){
+  document.getElementById('all-types').style.display='none';
+  document.getElementById('diag-start').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleTypeDetail(id){
+  const el=document.getElementById(id);
+  el.style.display = el.style.display==='none'?'block':'none';
 }
 
 </script>
